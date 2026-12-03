@@ -1,0 +1,615 @@
+import React, { useMemo, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
+import {
+  ArrowRight,
+  Atom,
+  BookOpen,
+  Box,
+  Brain,
+  BrainCircuit,
+  CheckCircle2,
+  Dna,
+  FlaskConical,
+  Heart,
+  Layers,
+  Search,
+  Sparkles,
+  Stethoscope,
+} from 'lucide-react';
+import {
+  ALL_ORGANS_BY_SYSTEM,
+  SYSTEMS_META,
+  type OrganInfo,
+} from '../data/digestiveData';
+import { useAppStore, type BodySystemId } from '../store/useAppStore';
+
+type CategoryFilter = 'all' | 'biology' | 'organs' | 'chemistry' | 'physics';
+
+interface UpcomingCard {
+  id: string;
+  branch: 'biology' | 'chemistry' | 'physics';
+  title: string;
+  grade: string;
+  description: string;
+  icon: React.ComponentType<{ className?: string }>;
+  tint: string;
+  iconColor: string;
+}
+
+const UPCOMING_MODULES: UpcomingCard[] = [
+  {
+    id: 'circulatory',
+    branch: 'biology',
+    title: 'Blood Circulatory System & Heart',
+    grade: 'Grade 11 • Unit 6',
+    description:
+      'Explore the 4 heart chambers, bicuspid & tricuspid valves, aorta, and double circulation pathway.',
+    icon: Heart,
+    tint: 'bg-rose-50',
+    iconColor: 'text-rose-500',
+  },
+  {
+    id: 'excretory',
+    branch: 'biology',
+    title: 'Human Excretory System (Kidney)',
+    grade: 'Grade 11 • Unit 6',
+    description:
+      'Inspect kidneys, ureters, urinary bladder, and nephron ultrafiltration in interactive 3D.',
+    icon: Stethoscope,
+    tint: 'bg-teal-50',
+    iconColor: 'text-teal-600',
+  },
+  {
+    id: 'nervous',
+    branch: 'biology',
+    title: 'Nervous System & Human Brain',
+    grade: 'Grade 11 • Unit 7',
+    description:
+      'Separate the cerebrum, cerebellum, medulla oblongata, spinal cord, and reflex arc pathways.',
+    icon: Brain,
+    tint: 'bg-indigo-50',
+    iconColor: 'text-indigo-600',
+  },
+  {
+    id: 'chemistry-molecules',
+    branch: 'chemistry',
+    title: '3D Atomic & Molecular Structures',
+    grade: 'Grade 10 & 11 • Chemistry',
+    description:
+      'Visualize covalent bonds, ionic crystal lattices (NaCl), and hydrocarbons in rotatable 3D.',
+    icon: FlaskConical,
+    tint: 'bg-amber-50',
+    iconColor: 'text-amber-600',
+  },
+  {
+    id: 'physics-motor',
+    branch: 'physics',
+    title: 'DC Electric Motor & Magnetic Fields',
+    grade: 'Grade 11 • Physics',
+    description:
+      'Interactive 3D armature coil, split-ring commutator, and Fleming’s Left-Hand Rule demonstration.',
+    icon: Atom,
+    tint: 'bg-sky-50',
+    iconColor: 'text-sky-600',
+  },
+];
+
+export const HomePage: React.FC = () => {
+  const navigate = useNavigate();
+  const language = useAppStore((s) => s.language);
+  const searchQuery = useAppStore((s) => s.searchQuery);
+  const setSearchQuery = useAppStore((s) => s.setSearchQuery);
+  const exploredOrgans = useAppStore((s) => s.exploredOrgans);
+  const setActiveSystem = useAppStore((s) => s.setActiveSystem);
+  const startJourney = useAppStore((s) => s.startJourney);
+
+  const [category, setCategory] = useState<CategoryFilter>('all');
+
+  const allOrgans = useMemo<OrganInfo[]>(
+    () => [...ALL_ORGANS_BY_SYSTEM.digestive, ...ALL_ORGANS_BY_SYSTEM.respiratory],
+    []
+  );
+
+  const totalExplored =
+    (exploredOrgans.digestive?.length ?? 0) + (exploredOrgans.respiratory?.length ?? 0);
+  const totalOrgans = allOrgans.length;
+  const progressPct = Math.round((totalExplored / totalOrgans) * 100);
+
+  const normalizedQuery = searchQuery.trim().toLowerCase();
+
+  const matchingLiveSystems = useMemo(() => {
+    const ids: BodySystemId[] = ['digestive', 'respiratory'];
+    if (category === 'chemistry' || category === 'physics' || category === 'organs') return [];
+    return ids.filter((id) => {
+      if (!normalizedQuery) return true;
+      const meta = SYSTEMS_META[id];
+      const organNames = ALL_ORGANS_BY_SYSTEM[id]
+        .map((o) => `${o.name.en} ${o.name.si} ${o.name.ta}`)
+        .join(' ');
+      const haystack =
+        `${meta.name.en} ${meta.name.si} ${meta.name.ta} ${meta.description.en} ${organNames}`.toLowerCase();
+      return haystack.includes(normalizedQuery);
+    });
+  }, [category, normalizedQuery]);
+
+  const matchingOrgans = useMemo(() => {
+    if (category === 'chemistry' || category === 'physics') return [];
+    return allOrgans.filter((organ) => {
+      if (!normalizedQuery) return true;
+      const enzymesText = (organ.enzymes ?? [])
+        .map((e) => `${e.enzyme.en} ${e.substrate.en} ${e.product.en}`)
+        .join(' ');
+      const haystack =
+        `${organ.name.en} ${organ.name.si} ${organ.name.ta} ${organ.subtitle.en} ${organ.definition.en} ${enzymesText}`.toLowerCase();
+      return haystack.includes(normalizedQuery);
+    });
+  }, [allOrgans, category, normalizedQuery]);
+
+  const matchingUpcoming = useMemo(() => {
+    if (category === 'organs') return [];
+    return UPCOMING_MODULES.filter((mod) => {
+      if (category !== 'all' && mod.branch !== category) return false;
+      if (!normalizedQuery) return true;
+      return `${mod.title} ${mod.description} ${mod.grade}`
+        .toLowerCase()
+        .includes(normalizedQuery);
+    });
+  }, [category, normalizedQuery]);
+
+  const openSystem = (
+    system: BodySystemId,
+    route: '/viewer' | '/quiz' = '/viewer',
+    organId: string | null = null
+  ) => {
+    setActiveSystem(system, organId);
+    navigate(route);
+  };
+
+  const sidebarItems: {
+    id: CategoryFilter;
+    label: string;
+    count: number;
+    icon: React.ComponentType<{ className?: string }>;
+  }[] = [
+    { id: 'all', label: 'Explore All', count: 2 + UPCOMING_MODULES.length, icon: Layers },
+    { id: 'biology', label: 'Biology (Human Body)', count: 5, icon: Dna },
+    { id: 'organs', label: 'Individual Organs', count: allOrgans.length, icon: Box },
+    { id: 'chemistry', label: 'Chemistry', count: 1, icon: FlaskConical },
+    { id: 'physics', label: 'Physics', count: 1, icon: Atom },
+  ];
+
+  return (
+    <div className="mx-auto flex max-w-[1440px] flex-col gap-6 px-4 py-6 sm:px-6 lg:flex-row">
+      {/* Left BioDigital-Style Filter Sidebar */}
+      <aside className="w-full shrink-0 lg:w-64">
+        <div className="sticky top-20 space-y-4">
+          {/* Mobile Search Bar */}
+          <div className="relative md:hidden">
+            <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+            <input
+              type="text"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              placeholder="Search anatomy, organs, enzymes..."
+              className="w-full rounded-xl border border-slate-200 bg-white py-2.5 pl-10 pr-4 text-xs font-medium text-slate-800 shadow-sm focus:border-[#0066CC] focus:outline-none"
+            />
+          </div>
+
+          {/* Categories Menu */}
+          <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
+            <div className="mb-3 px-2 text-[11px] font-bold uppercase tracking-wider text-slate-400">
+              Anatomy &amp; Science Library
+            </div>
+            <nav className="space-y-1">
+              {sidebarItems.map((item) => {
+                const active = category === item.id;
+                return (
+                  <button
+                    key={item.id}
+                    type="button"
+                    onClick={() => setCategory(item.id)}
+                    className={`flex w-full items-center justify-between rounded-xl px-3 py-2.5 text-left text-xs font-semibold transition-all ${
+                      active
+                        ? 'bg-[#EBF4FF] text-[#0066CC]'
+                        : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900'
+                    }`}
+                  >
+                    <span className="flex items-center gap-2.5">
+                      <item.icon
+                        className={`h-4 w-4 ${active ? 'text-[#0066CC]' : 'text-slate-400'}`}
+                      />
+                      {item.label}
+                    </span>
+                    <span
+                      className={`rounded-full px-2 py-0.5 text-[10px] font-bold ${
+                        active ? 'bg-[#0066CC] text-white' : 'bg-slate-100 text-slate-500'
+                      }`}
+                    >
+                      {item.count}
+                    </span>
+                  </button>
+                );
+              })}
+            </nav>
+          </div>
+
+          {/* Study Progress Summary Card */}
+          <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
+            <div className="flex items-center justify-between text-xs font-bold text-[#0A2540]">
+              <span>Your O/L Mastery</span>
+              <span className="text-[#0066CC]">{progressPct}%</span>
+            </div>
+            <div className="mt-2 h-2 w-full overflow-hidden rounded-full bg-slate-100">
+              <div
+                className="h-full rounded-full bg-gradient-to-r from-[#0066CC] to-[#0EA5E9] transition-all duration-500"
+                style={{ width: `${progressPct}%` }}
+              />
+            </div>
+            <p className="mt-2 text-[11px] text-slate-500">
+              {totalExplored} of {totalOrgans} interactive 3D organs studied across Biology systems.
+            </p>
+            <button
+              type="button"
+              onClick={() => openSystem('digestive', '/quiz')}
+              className="mt-3 inline-flex w-full items-center justify-center gap-1.5 rounded-xl border border-[#0066CC]/25 bg-[#EBF4FF] px-3 py-2 text-xs font-bold text-[#0066CC] transition hover:bg-[#0066CC] hover:text-white"
+            >
+              <BrainCircuit className="h-3.5 w-3.5" />
+              Practice 3D Quiz
+            </button>
+          </div>
+        </div>
+      </aside>
+
+      {/* Main Right Explore Catalog */}
+      <div className="min-w-0 flex-1 space-y-8">
+        {/* Clean Bright BioDigital Hero Banner */}
+        <section className="relative overflow-hidden rounded-2xl border border-slate-200 bg-gradient-to-r from-[#EBF4FF] via-white to-[#F0F9FF] p-6 shadow-sm sm:p-8">
+          <div className="flex flex-col justify-between gap-6 md:flex-row md:items-center">
+            <div className="max-w-2xl">
+              <div className="mb-2.5 inline-flex items-center gap-1.5 rounded-full border border-[#0066CC]/20 bg-white px-3 py-1 text-[11px] font-bold text-[#0066CC] shadow-sm">
+                <Sparkles className="h-3.5 w-3.5" />
+                Sri Lanka G.C.E. O/L Science • NIE Interactive 3D Platform
+              </div>
+              <h1 className="text-2xl font-extrabold tracking-tight text-[#0A2540] sm:text-3xl">
+                Interactive 3D Human Body Explorer
+              </h1>
+              <p className="mt-2 text-sm leading-relaxed text-slate-600">
+                Click any 3D model below to rotate, separate individual organs, compare with 2D exam
+                diagrams, and revise O/L definitions &amp; enzymes in{' '}
+                <strong className="text-[#0A2540]">English, සිංහල, and தமிழ்</strong>.
+              </p>
+              <div className="mt-5 flex flex-wrap gap-3">
+                <button
+                  type="button"
+                  onClick={() => openSystem('digestive', '/viewer')}
+                  className="inline-flex items-center gap-2 rounded-xl bg-[#0066CC] px-5 py-2.5 text-xs font-bold text-white shadow-sm shadow-[#0066CC]/30 transition hover:bg-[#0052A3]"
+                >
+                  <BookOpen className="h-4 w-4" />
+                  Launch Digestive System 3D
+                  <ArrowRight className="h-3.5 w-3.5" />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    startJourney();
+                    navigate('/viewer');
+                  }}
+                  className="inline-flex items-center gap-2 rounded-xl border border-emerald-300 bg-emerald-50 px-5 py-2.5 text-xs font-extrabold text-emerald-800 transition hover:bg-emerald-600 hover:text-white"
+                >
+                  Watch Food Journey (Step-by-Step)
+                </button>
+                <button
+                  type="button"
+                  onClick={() => openSystem('respiratory', '/viewer')}
+                  className="inline-flex items-center gap-2 rounded-xl border border-slate-300 bg-white px-5 py-2.5 text-xs font-bold text-slate-700 transition hover:border-[#0066CC] hover:text-[#0066CC]"
+                >
+                  Explore Respiratory System 3D
+                </button>
+              </div>
+            </div>
+
+            {/* Clean Visual Stats Badge */}
+            <div className="hidden shrink-0 grid-cols-2 gap-2.5 xl:grid">
+              <div className="rounded-xl border border-slate-200/80 bg-white/90 px-4 py-3 text-center shadow-sm">
+                <div className="text-xl font-extrabold text-[#0066CC]">15</div>
+                <div className="text-[11px] font-semibold text-slate-500">Clickable Organs</div>
+              </div>
+              <div className="rounded-xl border border-slate-200/80 bg-white/90 px-4 py-3 text-center shadow-sm">
+                <div className="text-xl font-extrabold text-emerald-600">3</div>
+                <div className="text-[11px] font-semibold text-slate-500">EN • සිං • த</div>
+              </div>
+              <div className="rounded-xl border border-slate-200/80 bg-white/90 px-4 py-3 text-center shadow-sm">
+                <div className="text-xl font-extrabold text-amber-600">13</div>
+                <div className="text-[11px] font-semibold text-slate-500">3D Quiz Qs</div>
+              </div>
+              <div className="rounded-xl border border-slate-200/80 bg-white/90 px-4 py-3 text-center shadow-sm">
+                <div className="text-xl font-extrabold text-indigo-600">100%</div>
+                <div className="text-[11px] font-semibold text-slate-500">Free &amp; O/L</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Featured Interactive 3D Systems Grid (BioDigital Explore Cards) */}
+        {matchingLiveSystems.length > 0 && (
+          <section>
+            <div className="mb-4 flex items-center justify-between">
+              <div>
+                <h2 className="text-lg font-extrabold text-[#0A2540]">
+                  Interactive 3D Body Systems &amp; Mechanism Labs
+                </h2>
+                <p className="text-xs text-slate-500">
+                  Real Z-Anatomy 3D models ready to click, explode, and animate in your browser
+                </p>
+              </div>
+              <span className="rounded-full bg-emerald-50 px-3 py-1 text-xs font-bold text-emerald-700 ring-1 ring-emerald-200">
+                {matchingLiveSystems.length + 1} Live 3D Labs
+              </span>
+            </div>
+
+            <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
+              {matchingLiveSystems.map((sysId) => {
+                const sys = SYSTEMS_META[sysId];
+                const organCount = ALL_ORGANS_BY_SYSTEM[sysId].length;
+                const exploredCount = exploredOrgans[sysId]?.length ?? 0;
+
+                return (
+                  <article
+                    key={sysId}
+                    className="group flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-[#0066CC]/40 hover:shadow-lg"
+                  >
+                    {/* Bright Studio Thumbnail Preview */}
+                    <div
+                      onClick={() => openSystem(sysId, '/viewer')}
+                      className="relative flex h-56 cursor-pointer items-center justify-center overflow-hidden border-b border-slate-100 bg-gradient-to-b from-[#F8FAFC] to-[#EEF3F9] p-4"
+                    >
+                      <img
+                        src={sys.diagramPath}
+                        alt={sys.name.en}
+                        className="h-full w-full object-contain transition-transform duration-300 group-hover:scale-105"
+                      />
+
+                      <span className="absolute left-3.5 top-3.5 inline-flex items-center gap-1 rounded-full bg-[#0066CC] px-2.5 py-1 text-[10px] font-bold uppercase tracking-wide text-white shadow-sm">
+                        <Box className="h-3 w-3" /> Interactive 3D
+                      </span>
+
+                      <span className="absolute right-3.5 top-3.5 rounded-full border border-slate-200 bg-white/95 px-2.5 py-1 text-[11px] font-semibold text-slate-700 shadow-sm">
+                        {exploredCount}/{organCount} Studied
+                      </span>
+
+                      {/* Hover Launch Overlay */}
+                      <div className="absolute inset-0 flex items-center justify-center bg-[#0A2540]/0 opacity-0 transition-all duration-200 group-hover:bg-[#0A2540]/15 group-hover:opacity-100">
+                        <span className="inline-flex items-center gap-1.5 rounded-full bg-[#0066CC] px-4 py-2 text-xs font-bold text-white shadow-lg">
+                          Launch 3D Model <ArrowRight className="h-3.5 w-3.5" />
+                        </span>
+                      </div>
+                    </div>
+
+                    {/* Card Metadata & Actions */}
+                    <div className="flex flex-1 flex-col justify-between p-5">
+                      <div>
+                        <div className="text-[11px] font-bold uppercase tracking-wider text-[#0066CC]">
+                          {sys.gradeTag}
+                        </div>
+                        <h3 className="mt-1 text-lg font-extrabold text-[#0A2540]">
+                          {sys.name[language]}
+                        </h3>
+                        <p className="mt-1.5 line-clamp-2 text-xs leading-relaxed text-slate-600">
+                          {sys.description[language]}
+                        </p>
+                      </div>
+
+                      <div className="mt-5 flex items-center gap-2.5 border-t border-slate-100 pt-4">
+                        <button
+                          type="button"
+                          onClick={() => openSystem(sysId, '/viewer')}
+                          className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl bg-[#0066CC] px-4 py-2 text-xs font-bold text-white transition hover:bg-[#0052A3]"
+                        >
+                          Explore in 3D <ArrowRight className="h-3.5 w-3.5" />
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => openSystem(sysId, '/quiz')}
+                          className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-slate-200 bg-slate-50 px-4 py-2 text-xs font-bold text-slate-700 transition hover:border-[#0066CC] hover:bg-[#EBF4FF] hover:text-[#0066CC]"
+                        >
+                          <BrainCircuit className="h-3.5 w-3.5" />
+                          3D Quiz
+                        </button>
+                      </div>
+                    </div>
+                  </article>
+                );
+              })}
+
+              {/* Standalone Section: Figure 6.3 Epiglottis & Swallowing Reflex 3D Lab */}
+              <article className="group flex flex-col overflow-hidden rounded-2xl border border-amber-200 bg-white shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-[#0066CC]/50 hover:shadow-lg">
+                <div
+                  onClick={() => navigate('/swallowing')}
+                  className="relative flex h-56 cursor-pointer items-center justify-center overflow-hidden border-b border-slate-100 bg-gradient-to-b from-[#FFFBEB] to-[#F8FAFC] p-4"
+                >
+                  <img
+                    src="/diagrams/swallowing-diagram.svg"
+                    alt="Figure 6.3 Epiglottis and Swallowing Mechanism"
+                    className="h-full w-full object-contain transition-transform duration-300 group-hover:scale-105"
+                  />
+                  <span className="absolute left-3.5 top-3.5 inline-flex items-center gap-1 rounded-full bg-amber-500 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wide text-white shadow-sm">
+                    <Box className="h-3 w-3" /> Fig 6.3 • 3D Animation
+                  </span>
+                  <div className="absolute inset-0 flex items-center justify-center bg-[#0A2540]/0 opacity-0 transition-all duration-200 group-hover:bg-[#0A2540]/15 group-hover:opacity-100">
+                    <span className="inline-flex items-center gap-1.5 rounded-full bg-[#0066CC] px-4 py-2 text-xs font-bold text-white shadow-lg">
+                      Open Swallowing Lab <ArrowRight className="h-3.5 w-3.5" />
+                    </span>
+                  </div>
+                </div>
+
+                <div className="flex flex-1 flex-col justify-between p-5">
+                  <div>
+                    <div className="text-[11px] font-bold uppercase tracking-wider text-amber-700">
+                      Grade 11 • Textbook Fig. 6.3
+                    </div>
+                    <h3 className="mt-1 text-lg font-extrabold text-[#0A2540]">
+                      {language === 'si'
+                        ? 'අපිජිහ්විකාව සහ ආහාර ගිලීම (6.3)'
+                        : language === 'ta'
+                          ? 'மூச்சுக்குழல் மூடி & விழுங்குதல் (6.3)'
+                          : 'Epiglottis & Swallowing Reflex'}
+                    </h3>
+                    <p className="mt-1.5 line-clamp-2 text-xs leading-relaxed text-slate-600">
+                      {language === 'si'
+                        ? 'ශ්වසනයේදී හා ආහාර ගිලීමේදී අපිජිහ්විකාව ක්‍රියාත්මක වන ආකාරය 3D හරස්කඩකින් බලන්න.'
+                        : language === 'ta'
+                          ? 'சுவாசிக்கும்போதும் விழுங்கும்போதும் மூச்சுக்குழல் மூடி செயற்படும் விதத்தை 3D இல் பாருங்கள்.'
+                          : 'Watch the 3D epiglottis fold down over the trachea as food enters the oesophagus — plus Breathing & Choking safety modes.'}
+                    </p>
+                  </div>
+
+                  <div className="mt-5 flex items-center gap-2.5 border-t border-slate-100 pt-4">
+                    <button
+                      type="button"
+                      onClick={() => navigate('/swallowing')}
+                      className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl bg-[#0066CC] px-4 py-2 text-xs font-bold text-white transition hover:bg-[#0052A3]"
+                    >
+                      Launch Fig. 6.3 3D Lab <ArrowRight className="h-3.5 w-3.5" />
+                    </button>
+                  </div>
+                </div>
+              </article>
+            </div>
+          </section>
+        )}
+
+        {/* Quick-Jump Individual Organ Catalog */}
+        {matchingOrgans.length > 0 && (
+          <section>
+            <div className="mb-4 flex items-center justify-between">
+              <div>
+                <h2 className="text-lg font-extrabold text-[#0A2540]">
+                  Explore Individual Organs ({matchingOrgans.length})
+                </h2>
+                <p className="text-xs text-slate-500">
+                  Click any organ card to jump straight into the 3D Viewer with that organ separated
+                </p>
+              </div>
+            </div>
+
+            <div className="grid gap-3.5 sm:grid-cols-2 xl:grid-cols-3">
+              {matchingOrgans.map((organ) => {
+                const visited = (exploredOrgans[organ.system] ?? []).includes(organ.id);
+                return (
+                  <button
+                    key={`${organ.system}-${organ.id}`}
+                    type="button"
+                    onClick={() => openSystem(organ.system, '/viewer', organ.id)}
+                    className="group flex flex-col justify-between rounded-xl border border-slate-200 bg-white p-4 text-left shadow-sm transition-all hover:-translate-y-0.5 hover:border-[#0066CC]/50 hover:shadow-md"
+                  >
+                    <div>
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="inline-flex items-center gap-1.5 rounded-full bg-slate-100 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-slate-600">
+                          <span
+                            className="h-2 w-2 rounded-full"
+                            style={{ backgroundColor: organ.color }}
+                          />
+                          {organ.system === 'digestive' ? 'Digestive' : 'Respiratory'}
+                        </span>
+                        {visited ? (
+                          <CheckCircle2 className="h-4 w-4 text-emerald-500" />
+                        ) : (
+                          <ArrowRight className="h-3.5 w-3.5 text-slate-300 transition group-hover:translate-x-0.5 group-hover:text-[#0066CC]" />
+                        )}
+                      </div>
+
+                      <h3 className="mt-2.5 text-sm font-bold text-[#0A2540] group-hover:text-[#0066CC]">
+                        {organ.name[language]}
+                      </h3>
+                      <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-slate-500">
+                        {organ.subtitle[language]}
+                      </p>
+                    </div>
+
+                    {organ.enzymes && organ.enzymes.length > 0 && (
+                      <div className="mt-3 flex flex-wrap gap-1">
+                        {organ.enzymes.map((e, i) => (
+                          <span
+                            key={i}
+                            className="rounded-md bg-emerald-50 px-2 py-0.5 text-[10px] font-semibold text-emerald-700"
+                          >
+                            {e.enzyme.en}
+                          </span>
+                        ))}
+                      </div>
+                    )}
+                  </button>
+                );
+              })}
+            </div>
+          </section>
+        )}
+
+        {/* Upcoming O/L Curriculum Modules */}
+        {matchingUpcoming.length > 0 && (
+          <section className="pb-6">
+            <div className="mb-4">
+              <h2 className="text-lg font-extrabold text-[#0A2540]">
+                Upcoming O/L Science Modules
+              </h2>
+              <p className="text-xs text-slate-500">
+                Additional Biology, Chemistry, and Physics 3D modules planned for the library
+              </p>
+            </div>
+
+            <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+              {matchingUpcoming.map((mod) => (
+                <div
+                  key={mod.id}
+                  className="flex flex-col justify-between rounded-xl border border-slate-200 bg-white/80 p-5"
+                >
+                  <div>
+                    <div className="flex items-center justify-between">
+                      <div className={`flex h-10 w-10 items-center justify-center rounded-xl ${mod.tint}`}>
+                        <mod.icon className={`h-5 w-5 ${mod.iconColor}`} />
+                      </div>
+                      <span className="rounded-full bg-slate-100 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-slate-500">
+                        Coming Soon
+                      </span>
+                    </div>
+                    <div className="mt-3 text-[11px] font-semibold text-slate-400">{mod.grade}</div>
+                    <h3 className="mt-0.5 text-sm font-bold text-[#0A2540]">{mod.title}</h3>
+                    <p className="mt-1.5 text-xs leading-relaxed text-slate-500">
+                      {mod.description}
+                    </p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </section>
+        )}
+
+        {/* Empty Search State */}
+        {matchingLiveSystems.length === 0 &&
+          matchingOrgans.length === 0 &&
+          matchingUpcoming.length === 0 && (
+            <div className="rounded-2xl border border-slate-200 bg-white p-10 text-center shadow-sm">
+              <p className="text-sm font-bold text-[#0A2540]">
+                No models or organs matched &ldquo;{searchQuery}&rdquo;
+              </p>
+              <p className="mt-1 text-xs text-slate-500">
+                Try searching for Stomach, Liver, Pancreas, Gall Bladder, Trachea, or Lungs.
+              </p>
+              <button
+                type="button"
+                onClick={() => {
+                  setSearchQuery('');
+                  setCategory('all');
+                }}
+                className="mt-4 rounded-xl bg-[#0066CC] px-4 py-2 text-xs font-bold text-white hover:bg-[#0052A3]"
+              >
+                Reset Filters
+              </button>
+            </div>
+          )}
+      </div>
+    </div>
+  );
+};
+
+export default HomePage;

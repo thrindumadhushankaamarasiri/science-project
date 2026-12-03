@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 460" fill="none">
+  <rect width="760" height="460" rx="18" fill="#ffffff"/>
+  <rect x="12" y="12" width="736" height="436" rx="14" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+
+  <text x="380" y="42" text-anchor="middle" fill="#0A2540" font-family="Inter, sans-serif" font-size="18" font-weight="800">Figure 6.3 — Role of the Epiglottis During Breathing vs. Swallowing</text>
+
+  <!-- LEFT PANEL: BREATHING -->
+  <rect x="30" y="60" width="335" height="370" rx="14" fill="#ffffff" stroke="#dbe3ee" stroke-width="1.5"/>
+  <rect x="44" y="74" width="132" height="24" rx="12" fill="#EBF4FF"/>
+  <text x="110" y="90" text-anchor="middle" fill="#0066CC" font-family="Inter, sans-serif" font-size="11" font-weight="700">1. BREATHING (OPEN)</text>
+
+  <!-- Stylized sagittal profile (Left) -->
+  <!-- Nasal Cavity -->
+  <path d="M98 158 C108 124, 175 118, 206 146 L216 178 L112 178 Z" fill="#fecdd3" stroke="#e11d48" stroke-width="2"/>
+  <!-- Hard/Soft Palate -->
+  <path d="M110 182 Q164 176 202 192 Q212 204 206 214" stroke="#9f1239" stroke-width="6" stroke-linecap="round"/>
+  <!-- Mouth & Tongue -->
+  <path d="M108 214 Q158 198 194 220 Q188 250 144 252 Q112 248 108 214 Z" fill="#f4a3a8" stroke="#be123c" stroke-width="2"/>
+  <!-- Pharynx channel -->
+  <path d="M210 165 L234 175 L238 390 L214 390 L210 272" fill="#fce7f3" fill-opacity="0.55" stroke="#cbd5e1" stroke-width="1.5"/>
+  <!-- Trachea (Front - Left tube) -->
+  <rect x="172" y="280" width="32" height="122" rx="6" fill="#bae6fd" stroke="#0284c7" stroke-width="2"/>
+  <g stroke="#0369a1" stroke-width="2">
+    <line x1="175" y1="300" x2="201" y2="300"/>
+    <line x1="175" y1="322" x2="201" y2="322"/>
+    <line x1="175" y1="344" x2="201" y2="344"/>
+    <line x1="175" y1="366" x2="201" y2="366"/>
+    <line x1="175" y1="388" x2="201" y2="388"/>
+  </g>
+  <!-- Oesophagus (Back - Right tube) -->
+  <rect x="212" y="280" width="22" height="122" rx="5" fill="#fecdd3" stroke="#be123c" stroke-width="2"/>
+  <!-- Epiglottis (UPRIGHT / OPEN) -->
+  <path d="M180 278 Q186 248 196 238" stroke="#16a34a" stroke-width="7" stroke-linecap="round"/>
+  <circle cx="180" cy="278" r="4" fill="#15803d"/>
+
+  <!-- Airflow dashed blue arrow -->
+  <path d="M84 156 Q165 138 210 176 Q216 226 188 268 L188 380" stroke="#0066CC" stroke-width="3" stroke-dasharray="6 5" stroke-linecap="round"/>
+  <polygon points="188,390 182,377 194,377" fill="#0066CC"/>
+
+  <g font-family="Inter, sans-serif" font-size="11" fill="#334155">
+    <text x="52" y="274" font-weight="700" fill="#15803d">Epiglottis OPEN</text>
+    <line x1="138" y1="269" x2="186" y2="254" stroke="#16a34a" stroke-width="1.5"/>
+    <text x="246" y="346" font-weight="600" fill="#be123c">Oesophagus</text>
+    <text x="115" y="352" font-weight="600" fill="#0369a1">Trachea</text>
+    <text x="246" y="156" font-weight="600" fill="#0066CC">Airflow ↓</text>
+  </g>
+
+  <!-- RIGHT PANEL: SWALLOWING -->
+  <rect x="395" y="60" width="335" height="370" rx="14" fill="#ffffff" stroke="#dbe3ee" stroke-width="1.5"/>
+  <rect x="409" y="74" width="166" height="24" rx="12" fill="#ECFDF5"/>
+  <text x="492" y="90" text-anchor="middle" fill="#047857" font-family="Inter, sans-serif" font-size="11" font-weight="700">2. SWALLOWING (CLOSED)</text>
+
+  <!-- Nasal Cavity -->
+  <path d="M463 158 C473 124, 540 118, 571 146 L581 178 L477 178 Z" fill="#fecdd3" stroke="#e11d48" stroke-width="2"/>
+  <!-- Soft Palate LIFTED UP blocking Nasal Cavity -->
+  <path d="M475 182 Q528 176 576 172" stroke="#9f1239" stroke-width="6" stroke-linecap="round"/>
+  <!-- Mouth & Tongue pushing back -->
+  <path d="M473 214 Q528 192 566 210 Q560 248 514 252 Q477 248 473 214 Z" fill="#f4a3a8" stroke="#be123c" stroke-width="2"/>
+  <!-- Pharynx -->
+  <path d="M575 165 L599 175 L603 390 L579 390 L575 272" fill="#fce7f3" fill-opacity="0.55" stroke="#cbd5e1" stroke-width="1.5"/>
+  <!-- Trachea (slightly raised!) -->
+  <rect x="537" y="270" width="32" height="132" rx="6" fill="#bae6fd" stroke="#0284c7" stroke-width="2"/>
+  <g stroke="#0369a1" stroke-width="2">
+    <line x1="540" y1="290" x2="566" y2="290"/>
+    <line x1="540" y1="312" x2="566" y2="312"/>
+    <line x1="540" y1="334" x2="566" y2="334"/>
+    <line x1="540" y1="356" x2="566" y2="356"/>
+    <line x1="540" y1="378" x2="566" y2="378"/>
+  </g>
+  <!-- Oesophagus (open behind trachea) -->
+  <rect x="577" y="274" width="24" height="128" rx="5" fill="#fecdd3" stroke="#be123c" stroke-width="2"/>
+  <!-- Epiglottis (FOLDED DOWN sealing Trachea!) -->
+  <path d="M545 268 Q562 266 576 274" stroke="#d97706" stroke-width="7.5" stroke-linecap="round"/>
+  <circle cx="545" cy="268" r="4" fill="#b45309"/>
+
+  <!-- Food Bolus entering Oesophagus -->
+  <ellipse cx="589" cy="266" rx="13" ry="18" fill="#eab308" stroke="#a16207" stroke-width="2"/>
+  <!-- Food path dashed arrow -->
+  <path d="M465 204 Q548 192 588 242 L589 378" stroke="#d97706" stroke-width="3" stroke-dasharray="6 5" stroke-linecap="round"/>
+  <polygon points="589,390 583,377 595,377" fill="#d97706"/>
+
+  <g font-family="Inter, sans-serif" font-size="11" fill="#334155">
+    <text x="614" y="152" font-weight="600" fill="#be123c">Nasal Cavity</text>
+    <text x="614" y="175" font-weight="700" fill="#9f1239">Palate Seals ↑</text>
+    <text x="614" y="268" font-weight="700" fill="#a16207">Food Bolus</text>
+    <text x="614" y="346" font-weight="700" fill="#be123c">Oesophagus ↓</text>
+    <text x="412" y="274" font-weight="700" fill="#b45309">Epiglottis CLOSED</text>
+    <line x1="514" y1="269" x2="555" y2="269" stroke="#d97706" stroke-width="1.5"/>
+    <text x="478" y="352" font-weight="600" fill="#0369a1">Trachea (Safe)</text>
+  </g>
+</svg>

@@ -1,0 +1,32 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+dist-ssr/
+
+# Local secrets & environment variables (NEVER commit!)
+.env
+.env.local
+.env.*.local
+*.pem
+*.key
+
+# Raw heavy 3D source files (keep only optimized .glb in public/models/)
+*.blend
+*.blend1
+*.fbx
+*.7z
+raw_assets/
+
+# Logs & OS files
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+.DS_Store
+Thumbs.db
+
+# Editor directories
+.vscode/*
+!.vscode/extensions.json
+.idea/
