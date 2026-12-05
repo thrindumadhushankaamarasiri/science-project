@@ -15,7 +15,7 @@ interface SceneCanvasProps {
   showViewOverlay?: boolean;
 }
 
-const DEFAULT_CAM_POS = new THREE.Vector3(0, 0.1, 3.85);
+const DEFAULT_CAM_POS = new THREE.Vector3(0, 0.08, 3.15);
 const DEFAULT_TARGET = new THREE.Vector3(0, 0, 0);
 
 const BACKDROP_STYLES: Record<CanvasBgMode, string> = {
@@ -136,6 +136,7 @@ export const SceneCanvas: React.FC<SceneCanvasProps> = ({
   showViewOverlay = true,
 }) => {
   const canvasBg = useAppStore((s) => s.canvasBg);
+  const selectedOrgan = useAppStore((s) => s.selectedOrgan);
   const zoomedOrgan = useAppStore((s) => s.zoomedOrgan);
   const journeyActive = useAppStore((s) => s.journeyActive);
   const cameraViewSide = useAppStore((s) => s.cameraViewSide);
@@ -150,12 +151,12 @@ export const SceneCanvas: React.FC<SceneCanvasProps> = ({
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
         if (journeyActive) stopJourney();
-        else if (zoomedOrgan) exitOrganZoom();
+        else if (zoomedOrgan || selectedOrgan) exitOrganZoom();
       }
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [zoomedOrgan, journeyActive, exitOrganZoom, stopJourney]);
+  }, [zoomedOrgan, selectedOrgan, journeyActive, exitOrganZoom, stopJourney]);
 
   return (
     <div className="relative h-full w-full overflow-hidden transition-colors duration-300">
@@ -179,7 +180,7 @@ export const SceneCanvas: React.FC<SceneCanvasProps> = ({
         <Canvas
           shadows
           dpr={[1, 2]}
-          camera={{ position: [0, 0.1, 3.85], fov: 42, near: 0.05, far: 50 }}
+          camera={{ position: [0, 0.08, 3.15], fov: 42, near: 0.05, far: 50 }}
           gl={{
             antialias: true,
             alpha: true,

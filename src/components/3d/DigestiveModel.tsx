@@ -281,7 +281,10 @@ export const DigestiveModel: React.FC<DigestiveModelProps> = ({
           !quizMode &&
           !isJourneyMode &&
           !!info &&
-          (zoomedOrgan ? isZoomed : showLabels || isHovered || isSelected);
+          (zoomedOrgan ? isZoomed : true);
+
+        // Minimal '+' dots by default; expand crisp text card ONLY on hover, zoom, or when "All Labels" is toggled ON
+        const showExpandedCard = isZoomed || isHovered || showLabels;
 
         const isLeft = info?.calloutSide === 'left';
 
@@ -303,111 +306,117 @@ export const DigestiveModel: React.FC<DigestiveModelProps> = ({
               onPointerOut={handlePointerOut(entry.id)}
             />
 
-            {/* BioDigital-style '+' / '-' Annotation Pin with Leader Line & Label Card */}
+            {/* Clean Minimal '+' Pin by default -> expands crisp BioDigital callout on hover/zoom */}
             {info && shouldShowPin && (
               <Html
                 position={info.pinOffset}
                 center
-                zIndexRange={isZoomed ? [30, 20] : [15, 0]}
+                zIndexRange={isZoomed ? [30, 20] : isHovered ? [25, 18] : [12, 0]}
               >
                 <div className="pointer-events-none relative select-none">
-                  <div
-                    className={`pointer-events-auto absolute -top-9 flex items-end ${
-                      isLeft ? 'right-2 flex-row-reverse' : 'left-2 flex-row'
-                    }`}
-                  >
-                    <svg
-                      width="32"
-                      height="32"
-                      viewBox="0 0 32 32"
-                      className="shrink-0 overflow-visible"
-                    >
-                      {isLeft ? (
-                        <>
-                          <line
-                            x1="30"
-                            y1="32"
-                            x2="2"
-                            y2="10"
-                            stroke="#ffffff"
-                            strokeWidth="3.2"
-                            strokeLinecap="round"
-                          />
-                          <line
-                            x1="30"
-                            y1="32"
-                            x2="2"
-                            y2="10"
-                            stroke={isZoomed ? '#0066CC' : '#475569'}
-                            strokeWidth="1.5"
-                            strokeLinecap="round"
-                          />
-                        </>
-                      ) : (
-                        <>
-                          <line
-                            x1="2"
-                            y1="32"
-                            x2="30"
-                            y2="10"
-                            stroke="#ffffff"
-                            strokeWidth="3.2"
-                            strokeLinecap="round"
-                          />
-                          <line
-                            x1="2"
-                            y1="32"
-                            x2="30"
-                            y2="10"
-                            stroke={isZoomed ? '#0066CC' : '#475569'}
-                            strokeWidth="1.5"
-                            strokeLinecap="round"
-                          />
-                        </>
-                      )}
-                    </svg>
-
-                    <button
-                      type="button"
-                      onClick={handlePinToggle(entry.id)}
-                      className={`group -mb-1 whitespace-nowrap rounded-md border bg-white/95 px-2.5 py-1.5 text-left shadow-md backdrop-blur-sm transition-all ${
-                        isZoomed
-                          ? 'border-[#0066CC] ring-2 ring-[#0066CC]/20'
-                          : isSelected || isHovered
-                            ? 'border-[#0066CC] shadow-lg'
-                            : 'border-slate-400/80 hover:border-[#0066CC]'
+                  {showExpandedCard && (
+                    <div
+                      className={`pointer-events-auto absolute -top-8 flex items-end ${
+                        isLeft ? 'right-2 flex-row-reverse' : 'left-2 flex-row'
                       }`}
                     >
-                      <div className="flex items-center gap-1.5 text-[11px] font-bold leading-tight text-[#0A2540] group-hover:text-[#0066CC]">
-                        <span
-                          className="h-2 w-2 shrink-0 rounded-full"
-                          style={{ backgroundColor: info.color }}
-                        />
-                        {info.name[language]}
-                      </div>
-                      <div className="mt-0.5 text-[10px] font-medium text-slate-500">
-                        {isZoomed ? `${cameraViewSide} view • separated` : 'click + to separate'}
-                      </div>
-                    </button>
-                  </div>
+                      <svg
+                        width="26"
+                        height="26"
+                        viewBox="0 0 26 26"
+                        className="shrink-0 overflow-visible"
+                      >
+                        {isLeft ? (
+                          <>
+                            <line
+                              x1="24"
+                              y1="26"
+                              x2="2"
+                              y2="9"
+                              stroke="#ffffff"
+                              strokeWidth="3"
+                              strokeLinecap="round"
+                            />
+                            <line
+                              x1="24"
+                              y1="26"
+                              x2="2"
+                              y2="9"
+                              stroke={isZoomed ? '#0066CC' : '#475569'}
+                              strokeWidth="1.4"
+                              strokeLinecap="round"
+                            />
+                          </>
+                        ) : (
+                          <>
+                            <line
+                              x1="2"
+                              y1="26"
+                              x2="24"
+                              y2="9"
+                              stroke="#ffffff"
+                              strokeWidth="3"
+                              strokeLinecap="round"
+                            />
+                            <line
+                              x1="2"
+                              y1="26"
+                              x2="24"
+                              y2="9"
+                              stroke={isZoomed ? '#0066CC' : '#475569'}
+                              strokeWidth="1.4"
+                              strokeLinecap="round"
+                            />
+                          </>
+                        )}
+                      </svg>
+
+                      <button
+                        type="button"
+                        onClick={handlePinToggle(entry.id)}
+                        className={`group -mb-1 whitespace-nowrap rounded-md border bg-white/95 px-2.5 py-1 text-left shadow-md backdrop-blur-sm transition-all ${
+                          isZoomed
+                            ? 'border-[#0066CC] ring-2 ring-[#0066CC]/20'
+                            : 'border-slate-300 hover:border-[#0066CC]'
+                        }`}
+                      >
+                        <div className="flex items-center gap-1.5 text-[11px] font-bold leading-tight text-[#0A2540] group-hover:text-[#0066CC]">
+                          <span
+                            className="h-2 w-2 shrink-0 rounded-full"
+                            style={{ backgroundColor: info.color }}
+                          />
+                          {info.name[language]}
+                        </div>
+                        {isZoomed && (
+                          <div className="mt-0.5 text-[9px] font-medium text-slate-500">
+                            {cameraViewSide} view • click − to exit
+                          </div>
+                        )}
+                      </button>
+                    </div>
+                  )}
 
                   <button
                     type="button"
                     onClick={handlePinToggle(entry.id)}
-                    title={isZoomed ? 'Return organ & zoom out' : `Separate & zoom into ${info.name.en}`}
+                    onMouseEnter={() => setHoveredOrgan(entry.id)}
+                    onMouseLeave={() => setHoveredOrgan(null)}
+                    title={isZoomed ? 'Return organ & zoom out' : `${info.name[language]} — click to inspect`}
                     aria-label={isZoomed ? 'Zoom out' : `Zoom into ${info.name.en}`}
-                    className={`pointer-events-auto relative flex h-6 w-6 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-2 bg-white shadow-md transition-transform hover:scale-115 ${
+                    className={`pointer-events-auto relative flex -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-2 bg-white/95 shadow-md transition-all hover:scale-125 ${
                       isZoomed
-                        ? 'border-[#0066CC] text-[#0066CC] ring-4 ring-[#0066CC]/20'
-                        : 'border-slate-700 text-slate-800 hover:border-[#0066CC] hover:text-[#0066CC]'
+                        ? 'h-6 w-6 border-[#0066CC] text-[#0066CC] ring-4 ring-[#0066CC]/20'
+                        : isSelected || isHovered
+                          ? 'h-6 w-6 border-[#0066CC] text-[#0066CC]'
+                          : 'h-5 w-5 border-slate-600/80 text-slate-700 hover:border-[#0066CC] hover:text-[#0066CC]'
                     }`}
                   >
                     {isZoomed ? (
-                      <span className="block h-[2.2px] w-2.5 rounded-full bg-current" />
+                      <span className="block h-[2px] w-2.5 rounded-full bg-current" />
                     ) : (
-                      <span className="relative block h-2.5 w-2.5">
-                        <span className="absolute left-0 top-1/2 block h-[2px] w-full -translate-y-1/2 rounded-full bg-current" />
-                        <span className="absolute left-1/2 top-0 block h-full w-[2px] -translate-x-1/2 rounded-full bg-current" />
+                      <span className="relative block h-2 w-2">
+                        <span className="absolute left-0 top-1/2 block h-[1.8px] w-full -translate-y-1/2 rounded-full bg-current" />
+                        <span className="absolute left-1/2 top-0 block h-full w-[1.8px] -translate-x-1/2 rounded-full bg-current" />
                       </span>
                     )}
                   </button>

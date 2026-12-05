@@ -185,7 +185,7 @@ export const InfoPanel: React.FC = () => {
                 type="button"
                 onClick={() => selectOrgan(null)}
                 className="rounded-lg border border-slate-200 bg-slate-50 p-1.5 text-slate-500 transition hover:bg-slate-100 hover:text-slate-900"
-                title="Back to anatomy tree"
+                title="Close inspector"
               >
                 <X className="h-4 w-4" />
               </button>
