@@ -78,7 +78,7 @@ export const useAppStore = create<AppState>((set) => ({
   xrayMode: false,
   muscleMode: 'off',
   muscleOpacity: 0.85,
-  showLabels: true,
+  showLabels: false,
   showDiagram: false,
   canvasBg: 'light',
   searchQuery: '',
@@ -161,6 +161,7 @@ export const useAppStore = create<AppState>((set) => ({
 
   exitOrganZoom: () =>
     set((state) => ({
+      selectedOrgan: null,
       zoomedOrgan: null,
       cameraViewSide: 'anterior',
       cameraFlightVersion: state.cameraFlightVersion + 1,

@@ -30,7 +30,7 @@ export const JourneyTelemetryHUD: React.FC = () => {
         : 'Neutral';
 
   return (
-    <div className="pointer-events-none absolute right-4 top-4 z-20 hidden w-64 flex-col gap-2 md:flex">
+    <div className="pointer-events-none absolute left-20 top-4 z-20 hidden w-64 flex-col gap-2 md:flex">
       <div className="clinical-panel pointer-events-auto rounded-xl p-3">
         <div className="flex items-center justify-between text-[10px] font-bold uppercase tracking-wider text-slate-400">
           <span className="inline-flex items-center gap-1 text-[#0066CC]">
