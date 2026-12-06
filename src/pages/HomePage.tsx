@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import {
   ArrowRight,
   Atom,
@@ -19,6 +19,14 @@ import {
   ALL_ORGANS_BY_SYSTEM,
   SYSTEMS_META,
 } from '../data/digestiveData';
+import {
+  PERISTALSIS_SECTION_TITLE,
+  PERISTALSIS_SUBTITLE,
+} from '../data/peristalsisData';
+import {
+  VILLUS_SECTION_TITLE,
+  VILLUS_SUBTITLE,
+} from '../data/villusData';
 import { useAppStore, type BodySystemId } from '../store/useAppStore';
 
 type CategoryFilter = 'all' | 'biology' | 'chemistry' | 'physics';
@@ -136,6 +144,32 @@ export const HomePage: React.FC = () => {
       );
   }, [category, normalizedQuery]);
 
+  const showPeristalsisLab = useMemo(() => {
+    if (category === 'chemistry' || category === 'physics') return false;
+    if (!normalizedQuery) return true;
+    const haystack =
+      'how food moves through the oesophagus by peristalsis bolus smooth muscle contraction relaxation stomach ක්‍රමාකුංචනය අන්නස්‍රෝතය ආහාර ගුලිය உணவுக்குழாய் பெரிஸ்டால்சிஸ்';
+    return (
+      haystack.includes(normalizedQuery) ||
+      ['peristalsis', 'oesophagus', 'esophagus', 'bolus', 'muscle', 'contraction', 'wave', 'food'].some(
+        (kw) => kw.includes(normalizedQuery) || normalizedQuery.includes(kw)
+      )
+    );
+  }, [category, normalizedQuery]);
+
+  const showVillusLab = useMemo(() => {
+    if (category === 'chemistry' || category === 'physics') return false;
+    if (!normalizedQuery) return true;
+    const haystack =
+      'structure of a villus in the small intestine villi microvilli lacteal blood capillaries epithelial cells absorption glucose fatty acids glycerol ක්ෂුද්‍රාන්ත්‍රයේ අංගුලිකාවක ව්‍යුහය පයෝලස රුධිර කේශනාලිකා சடைமுளை';
+    return (
+      haystack.includes(normalizedQuery) ||
+      ['villus', 'villi', 'microvilli', 'lacteal', 'capillary', 'absorption', 'small intestine', 'fatty'].some(
+        (kw) => kw.includes(normalizedQuery) || normalizedQuery.includes(kw)
+      )
+    );
+  }, [category, normalizedQuery]);
+
   const matchingUpcoming = useMemo(() => {
     return UPCOMING_MODULES.filter((mod) => {
       if (category !== 'all' && mod.branch !== category) return false;
@@ -161,8 +195,8 @@ export const HomePage: React.FC = () => {
     count: number;
     icon: React.ComponentType<{ className?: string }>;
   }[] = [
-    { id: 'all', label: 'Explore All', count: 3 + UPCOMING_MODULES.length, icon: Layers },
-    { id: 'biology', label: 'Biology (Human Body)', count: 6, icon: Dna },
+    { id: 'all', label: 'Explore All', count: 5 + UPCOMING_MODULES.length, icon: Layers },
+    { id: 'biology', label: 'Biology (Human Body)', count: 8, icon: Dna },
     { id: 'chemistry', label: 'Chemistry', count: 1, icon: FlaskConical },
     { id: 'physics', label: 'Physics', count: 1, icon: Atom },
   ];
@@ -320,7 +354,7 @@ export const HomePage: React.FC = () => {
         </section>
 
         {/* Featured Interactive 3D Systems Grid (BioDigital Explore Cards) */}
-        {(matchingLiveSystems.length > 0 || showSwallowingLab) && (
+        {(matchingLiveSystems.length > 0 || showSwallowingLab || showPeristalsisLab || showVillusLab) && (
           <section>
             <div className="mb-4 flex items-center justify-between">
               <div>
@@ -328,11 +362,15 @@ export const HomePage: React.FC = () => {
                   Interactive 3D Body Systems &amp; Mechanism Labs
                 </h2>
                 <p className="text-xs text-slate-500">
-                  Real Z-Anatomy 3D models ready to click, explode, and animate in your browser
+                  Real Z-Anatomy &amp; dynamic 3D models ready to click, explode, and animate in your browser
                 </p>
               </div>
               <span className="rounded-full bg-emerald-50 px-3 py-1 text-xs font-bold text-emerald-700 ring-1 ring-emerald-200">
-                {matchingLiveSystems.length + (showSwallowingLab ? 1 : 0)} Live 3D Labs
+                {matchingLiveSystems.length +
+                  (showSwallowingLab ? 1 : 0) +
+                  (showPeristalsisLab ? 1 : 0) +
+                  (showVillusLab ? 1 : 0)}{' '}
+                Live 3D Labs
               </span>
             </div>
 
@@ -412,11 +450,11 @@ export const HomePage: React.FC = () => {
 
               {/* Standalone Section: Figure 6.3 Epiglottis & Swallowing Reflex 3D Lab */}
               {showSwallowingLab && (
-                <article className="group flex flex-col overflow-hidden rounded-2xl border border-amber-200 bg-white shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-[#0066CC]/50 hover:shadow-lg">
-                  <div
-                    onClick={() => navigate('/swallowing')}
-                    className="relative flex h-56 cursor-pointer items-center justify-center overflow-hidden border-b border-slate-100 bg-gradient-to-b from-[#FFFBEB] to-[#F8FAFC] p-4"
-                  >
+                <Link
+                  to="/swallowing"
+                  className="group flex flex-col overflow-hidden rounded-2xl border border-amber-200 bg-white shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-[#0066CC]/50 hover:shadow-lg"
+                >
+                  <div className="relative flex h-56 items-center justify-center overflow-hidden border-b border-slate-100 bg-gradient-to-b from-[#FFFBEB] to-[#F8FAFC] p-4">
                     <img
                       src="/diagrams/swallowing-diagram.svg"
                       alt="Figure 6.3 Epiglottis and Swallowing Mechanism"
@@ -425,7 +463,7 @@ export const HomePage: React.FC = () => {
                     <span className="absolute left-3.5 top-3.5 inline-flex items-center gap-1 rounded-full bg-amber-500 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wide text-white shadow-sm">
                       <Box className="h-3 w-3" /> Fig 6.3 • 3D Animation
                     </span>
-                    <div className="absolute inset-0 flex items-center justify-center bg-[#0A2540]/0 opacity-0 transition-all duration-200 group-hover:bg-[#0A2540]/15 group-hover:opacity-100">
+                    <div className="pointer-events-none absolute inset-0 flex items-center justify-center bg-[#0A2540]/0 opacity-0 transition-all duration-200 group-hover:bg-[#0A2540]/15 group-hover:opacity-100">
                       <span className="inline-flex items-center gap-1.5 rounded-full bg-[#0066CC] px-4 py-2 text-xs font-bold text-white shadow-lg">
                         Open Swallowing Lab <ArrowRight className="h-3.5 w-3.5" />
                       </span>
@@ -437,7 +475,7 @@ export const HomePage: React.FC = () => {
                       <div className="text-[11px] font-bold uppercase tracking-wider text-amber-700">
                         Grade 11 • Textbook Fig. 6.3
                       </div>
-                      <h3 className="mt-1 text-lg font-extrabold text-[#0A2540]">
+                      <h3 className="mt-1 text-lg font-extrabold text-[#0A2540] group-hover:text-[#0066CC]">
                         {language === 'si'
                           ? 'අපිජිහ්විකාව සහ ආහාර ගිලීම (6.3)'
                           : language === 'ta'
@@ -454,16 +492,100 @@ export const HomePage: React.FC = () => {
                     </div>
 
                     <div className="mt-5 flex items-center gap-2.5 border-t border-slate-100 pt-4">
-                      <button
-                        type="button"
-                        onClick={() => navigate('/swallowing')}
-                        className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl bg-[#0066CC] px-4 py-2 text-xs font-bold text-white transition hover:bg-[#0052A3]"
-                      >
+                      <span className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl bg-[#0066CC] px-4 py-2 text-xs font-bold text-white transition group-hover:bg-[#0052A3]">
                         Launch Fig. 6.3 3D Lab <ArrowRight className="h-3.5 w-3.5" />
-                      </button>
+                      </span>
                     </div>
                   </div>
-                </article>
+                </Link>
+              )}
+
+              {/* Standalone Section: How food moves through the oesophagus by peristalsis */}
+              {showPeristalsisLab && (
+                <Link
+                  to="/peristalsis"
+                  className="group flex flex-col overflow-hidden rounded-2xl border border-rose-200 bg-white shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-[#0066CC]/50 hover:shadow-lg"
+                >
+                  <div className="relative flex h-56 items-center justify-center overflow-hidden border-b border-slate-100 bg-gradient-to-b from-[#FFF5F5] to-[#F8FAFC] p-4">
+                    <img
+                      src="/diagrams/peristalsis-diagram.svg"
+                      alt={PERISTALSIS_SECTION_TITLE.en}
+                      className="h-full w-full object-contain transition-transform duration-300 group-hover:scale-105"
+                    />
+                    <span className="absolute left-3.5 top-3.5 inline-flex items-center gap-1 rounded-full bg-rose-600 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wide text-white shadow-sm">
+                      <Box className="h-3 w-3" /> 3D Cutaway Wave
+                    </span>
+                    <div className="pointer-events-none absolute inset-0 flex items-center justify-center bg-[#0A2540]/0 opacity-0 transition-all duration-200 group-hover:bg-[#0A2540]/15 group-hover:opacity-100">
+                      <span className="inline-flex items-center gap-1.5 rounded-full bg-[#0066CC] px-4 py-2 text-xs font-bold text-white shadow-lg">
+                        Open Peristalsis 3D Lab <ArrowRight className="h-3.5 w-3.5" />
+                      </span>
+                    </div>
+                  </div>
+
+                  <div className="flex flex-1 flex-col justify-between p-5">
+                    <div>
+                      <div className="text-[11px] font-bold uppercase tracking-wider text-rose-700">
+                        Grade 11 • Oesophagus Mechanism
+                      </div>
+                      <h3 className="mt-1 text-lg font-extrabold leading-snug text-[#0A2540] group-hover:text-[#0066CC]">
+                        {PERISTALSIS_SECTION_TITLE[language]}
+                      </h3>
+                      <p className="mt-1.5 line-clamp-2 text-xs leading-relaxed text-slate-600">
+                        {PERISTALSIS_SUBTITLE[language]}
+                      </p>
+                    </div>
+
+                    <div className="mt-5 flex items-center gap-2.5 border-t border-slate-100 pt-4">
+                      <span className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl bg-[#0066CC] px-4 py-2 text-xs font-bold text-white transition group-hover:bg-[#0052A3]">
+                        Launch Peristalsis 3D Lab <ArrowRight className="h-3.5 w-3.5" />
+                      </span>
+                    </div>
+                  </div>
+                </Link>
+              )}
+
+              {/* Standalone Section: Structure of a villus in the small intestine */}
+              {showVillusLab && (
+                <Link
+                  to="/villus"
+                  className="group flex flex-col overflow-hidden rounded-2xl border border-emerald-200 bg-white shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-[#0066CC]/50 hover:shadow-lg"
+                >
+                  <div className="relative flex h-56 items-center justify-center overflow-hidden border-b border-slate-100 bg-gradient-to-b from-[#ECFDF5] to-[#F8FAFC] p-4">
+                    <img
+                      src="/diagrams/villus-diagram.svg"
+                      alt={VILLUS_SECTION_TITLE.en}
+                      className="h-full w-full object-contain transition-transform duration-300 group-hover:scale-105"
+                    />
+                    <span className="absolute left-3.5 top-3.5 inline-flex items-center gap-1 rounded-full bg-emerald-600 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wide text-white shadow-sm">
+                      <Box className="h-3 w-3" /> 3D Micro Cutaway
+                    </span>
+                    <div className="pointer-events-none absolute inset-0 flex items-center justify-center bg-[#0A2540]/0 opacity-0 transition-all duration-200 group-hover:bg-[#0A2540]/15 group-hover:opacity-100">
+                      <span className="inline-flex items-center gap-1.5 rounded-full bg-[#0066CC] px-4 py-2 text-xs font-bold text-white shadow-lg">
+                        Open Villus 3D Lab <ArrowRight className="h-3.5 w-3.5" />
+                      </span>
+                    </div>
+                  </div>
+
+                  <div className="flex flex-1 flex-col justify-between p-5">
+                    <div>
+                      <div className="text-[11px] font-bold uppercase tracking-wider text-emerald-700">
+                        Grade 11 • Small Intestine Absorption
+                      </div>
+                      <h3 className="mt-1 text-lg font-extrabold leading-snug text-[#0A2540] group-hover:text-[#0066CC]">
+                        {VILLUS_SECTION_TITLE[language]}
+                      </h3>
+                      <p className="mt-1.5 line-clamp-2 text-xs leading-relaxed text-slate-600">
+                        {VILLUS_SUBTITLE[language]}
+                      </p>
+                    </div>
+
+                    <div className="mt-5 flex items-center gap-2.5 border-t border-slate-100 pt-4">
+                      <span className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl bg-[#0066CC] px-4 py-2 text-xs font-bold text-white transition group-hover:bg-[#0052A3]">
+                        Launch Villus 3D Lab <ArrowRight className="h-3.5 w-3.5" />
+                      </span>
+                    </div>
+                  </div>
+                </Link>
               )}
             </div>
           </section>
@@ -511,6 +633,8 @@ export const HomePage: React.FC = () => {
         {/* Empty Search State */}
         {matchingLiveSystems.length === 0 &&
           !showSwallowingLab &&
+          !showPeristalsisLab &&
+          !showVillusLab &&
           matchingUpcoming.length === 0 && (
             <div className="rounded-2xl border border-slate-200 bg-white p-10 text-center shadow-sm">
               <p className="text-sm font-bold text-[#0A2540]">

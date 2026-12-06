@@ -1,10 +1,13 @@
 import React, { Suspense, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import {
+  Activity,
   CheckCircle2,
   Eye,
   FileImage,
   Layers,
   Menu,
+  Microscope,
   MoveHorizontal,
   Palette,
   Play,
@@ -13,9 +16,12 @@ import {
   Tag,
   User,
   Utensils,
+  Waves,
   X,
   ZoomIn,
 } from 'lucide-react';
+import { PERISTALSIS_SECTION_TITLE } from '../data/peristalsisData';
+import { VILLUS_SECTION_TITLE } from '../data/villusData';
 import DigestiveModel from '../components/3d/DigestiveModel';
 import FoodJourney3D from '../components/3d/FoodJourney3D';
 import SceneCanvas from '../components/3d/SceneCanvas';
@@ -35,6 +41,7 @@ import {
 type OpenMenu = 'anatomy' | 'tools' | null;
 
 export const ViewerPage: React.FC = () => {
+  const navigate = useNavigate();
   const activeSystem = useAppStore((s) => s.activeSystem);
   const selectedOrgan = useAppStore((s) => s.selectedOrgan);
   const journeyActive = useAppStore((s) => s.journeyActive);
@@ -75,10 +82,9 @@ export const ViewerPage: React.FC = () => {
   };
 
   const railBtn = (active: boolean) =>
-    `relative flex h-10 w-10 items-center justify-center rounded-xl transition-all ${
-      active
-        ? 'bg-[#0066CC] text-white shadow-sm shadow-[#0066CC]/30'
-        : 'text-slate-600 hover:bg-slate-100 hover:text-[#0066CC]'
+    `relative flex h-10 w-10 items-center justify-center rounded-xl transition-all ${active
+      ? 'bg-[#0066CC] text-white shadow-sm shadow-[#0066CC]/30'
+      : 'text-slate-600 hover:bg-slate-100 hover:text-[#0066CC]'
     }`;
 
   return (
@@ -153,11 +159,10 @@ export const ViewerPage: React.FC = () => {
               if (journeyActive) stopJourney();
               else startJourney();
             }}
-            className={`flex h-10 w-10 items-center justify-center rounded-xl transition-all ${
-              journeyActive
-                ? 'bg-emerald-600 text-white shadow-sm'
-                : 'text-emerald-700 hover:bg-emerald-50'
-            }`}
+            className={`flex h-10 w-10 items-center justify-center rounded-xl transition-all ${journeyActive
+              ? 'bg-emerald-600 text-white shadow-sm'
+              : 'text-emerald-700 hover:bg-emerald-50'
+              }`}
             title={journeyActive ? 'Stop Food Journey' : 'Start Step-by-Step Food Journey'}
             aria-label="Food Journey Simulation"
           >
@@ -229,16 +234,61 @@ export const ViewerPage: React.FC = () => {
                         setActiveSystem(sysId);
                         setOpenMenu(null);
                       }}
-                      className={`flex w-full items-center justify-between rounded-xl px-3 py-2 text-left text-xs font-bold transition ${
-                        active
-                          ? 'bg-[#0066CC] text-white shadow-sm'
-                          : 'border border-slate-200 bg-white text-slate-700 hover:border-[#0066CC]/50 hover:text-[#0066CC]'
-                      }`}
+                      className={`flex w-full items-center justify-between rounded-xl px-3 py-2 text-left text-xs font-bold transition ${active
+                        ? 'bg-[#0066CC] text-white shadow-sm'
+                        : 'border border-slate-200 bg-white text-slate-700 hover:border-[#0066CC]/50 hover:text-[#0066CC]'
+                        }`}
                     >
                       <span>{SYSTEMS_META[sysId].name[language]}</span>
                     </button>
                   );
                 })}
+              </div>
+
+              {/* Quick Jump to Standalone 3D Mechanism Labs */}
+              <div className="space-y-1.5 border-t border-slate-100 pt-3">
+                <div className="px-1 text-[10px] font-bold uppercase tracking-wider text-slate-400">
+                  Mechanism 3D Labs
+                </div>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setOpenMenu(null);
+                    navigate('/swallowing');
+                  }}
+                  className="flex w-full items-center gap-2 rounded-xl border border-amber-200 bg-amber-50/60 px-3 py-2 text-left text-xs font-bold text-amber-900 transition hover:border-amber-400 hover:bg-amber-100/70"
+                >
+                  <Activity className="h-3.5 w-3.5 shrink-0 text-amber-600" />
+                  <span className="truncate">
+                    {language === 'si'
+                      ? 'අපිජිහ්විකාව 6.3'
+                      : language === 'ta'
+                        ? 'மூச்சுக்குழல் மூடி 6.3'
+                        : 'Epiglottis & Swallowing (6.3)'}
+                  </span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setOpenMenu(null);
+                    navigate('/peristalsis');
+                  }}
+                  className="flex w-full items-center gap-2 rounded-xl border border-rose-200 bg-rose-50/60 px-3 py-2 text-left text-xs font-bold text-rose-900 transition hover:border-rose-400 hover:bg-rose-100/70"
+                >
+                  <Waves className="h-3.5 w-3.5 shrink-0 text-rose-600" />
+                  <span className="truncate">{PERISTALSIS_SECTION_TITLE[language]}</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setOpenMenu(null);
+                    navigate('/villus');
+                  }}
+                  className="flex w-full items-center gap-2 rounded-xl border border-emerald-200 bg-emerald-50/60 px-3 py-2 text-left text-xs font-bold text-emerald-900 transition hover:border-emerald-400 hover:bg-emerald-100/70"
+                >
+                  <Microscope className="h-3.5 w-3.5 shrink-0 text-emerald-600" />
+                  <span className="truncate">{VILLUS_SECTION_TITLE[language]}</span>
+                </button>
               </div>
 
               {/* Progress */}
@@ -274,11 +324,10 @@ export const ViewerPage: React.FC = () => {
                           zoomToOrgan(item.id, 'anterior');
                           setOpenMenu(null);
                         }}
-                        className={`group flex w-full items-center justify-between rounded-xl border px-3 py-2 text-left text-xs font-bold transition ${
-                          isSel
-                            ? 'border-[#0066CC] bg-[#EBF4FF] text-[#0066CC]'
-                            : 'border-slate-200/80 bg-white text-slate-700 hover:border-[#0066CC]/40 hover:bg-[#F8FBFF]'
-                        }`}
+                        className={`group flex w-full items-center justify-between rounded-xl border px-3 py-2 text-left text-xs font-bold transition ${isSel
+                          ? 'border-[#0066CC] bg-[#EBF4FF] text-[#0066CC]'
+                          : 'border-slate-200/80 bg-white text-slate-700 hover:border-[#0066CC]/40 hover:bg-[#F8FBFF]'
+                          }`}
                       >
                         <span className="flex items-center gap-2 truncate">
                           <span
@@ -335,13 +384,12 @@ export const ViewerPage: React.FC = () => {
                       key={opt.id}
                       type="button"
                       onClick={() => setMuscleMode(opt.id)}
-                      className={`rounded-lg py-1.5 text-xs font-bold transition ${
-                        muscleMode === opt.id
-                          ? opt.id === 'off'
-                            ? 'bg-slate-800 text-white'
-                            : 'bg-rose-600 text-white shadow-sm'
-                          : 'text-slate-600 hover:bg-white hover:text-slate-900'
-                      }`}
+                      className={`rounded-lg py-1.5 text-xs font-bold transition ${muscleMode === opt.id
+                        ? opt.id === 'off'
+                          ? 'bg-slate-800 text-white'
+                          : 'bg-rose-600 text-white shadow-sm'
+                        : 'text-slate-600 hover:bg-white hover:text-slate-900'
+                        }`}
                     >
                       {opt.label}
                     </button>
@@ -393,33 +441,30 @@ export const ViewerPage: React.FC = () => {
                 <button
                   type="button"
                   onClick={toggleXrayMode}
-                  className={`flex items-center justify-center gap-1.5 rounded-xl border py-2 text-xs font-bold transition ${
-                    xrayMode
-                      ? 'border-[#0066CC] bg-[#0066CC] text-white'
-                      : 'border-slate-200 bg-white text-slate-700 hover:border-[#0066CC]'
-                  }`}
+                  className={`flex items-center justify-center gap-1.5 rounded-xl border py-2 text-xs font-bold transition ${xrayMode
+                    ? 'border-[#0066CC] bg-[#0066CC] text-white'
+                    : 'border-slate-200 bg-white text-slate-700 hover:border-[#0066CC]'
+                    }`}
                 >
                   <Eye className="h-3.5 w-3.5" /> X-Ray
                 </button>
                 <button
                   type="button"
                   onClick={toggleShowLabels}
-                  className={`flex items-center justify-center gap-1.5 rounded-xl border py-2 text-xs font-bold transition ${
-                    showLabels
-                      ? 'border-[#0066CC] bg-[#0066CC] text-white'
-                      : 'border-slate-200 bg-white text-slate-700 hover:border-[#0066CC]'
-                  }`}
+                  className={`flex items-center justify-center gap-1.5 rounded-xl border py-2 text-xs font-bold transition ${showLabels
+                    ? 'border-[#0066CC] bg-[#0066CC] text-white'
+                    : 'border-slate-200 bg-white text-slate-700 hover:border-[#0066CC]'
+                    }`}
                 >
                   <Tag className="h-3.5 w-3.5" /> All Labels
                 </button>
                 <button
                   type="button"
                   onClick={toggleSeparateSelected}
-                  className={`flex items-center justify-center gap-1.5 rounded-xl border py-2 text-xs font-bold transition ${
-                    separateSelected
-                      ? 'border-[#0066CC]/40 bg-[#EBF4FF] text-[#0066CC]'
-                      : 'border-slate-200 bg-white text-slate-700'
-                  }`}
+                  className={`flex items-center justify-center gap-1.5 rounded-xl border py-2 text-xs font-bold transition ${separateSelected
+                    ? 'border-[#0066CC]/40 bg-[#EBF4FF] text-[#0066CC]'
+                    : 'border-slate-200 bg-white text-slate-700'
+                    }`}
                 >
                   <MoveHorizontal className="h-3.5 w-3.5" /> Pull Click
                 </button>

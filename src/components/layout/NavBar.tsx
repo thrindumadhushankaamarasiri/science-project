@@ -1,7 +1,9 @@
 import React from 'react';
 import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
-import { Activity, Atom, BookOpen, BrainCircuit, Compass, Search, X } from 'lucide-react';
+import { Activity, Atom, BookOpen, BrainCircuit, Compass, Microscope, Search, Waves, X } from 'lucide-react';
 import { UI_TEXT } from '../../data/digestiveData';
+import { PERISTALSIS_SECTION_TITLE, PERISTALSIS_SHORT_NAV } from '../../data/peristalsisData';
+import { VILLUS_SECTION_TITLE, VILLUS_SHORT_NAV } from '../../data/villusData';
 import { useAppStore } from '../../store/useAppStore';
 import LanguageSwitcher from './LanguageSwitcher';
 
@@ -86,6 +88,22 @@ export const NavBar: React.FC = () => {
                 {language === 'si' ? 'අපිජිහ්විකාව 6.3' : language === 'ta' ? 'மூச்சுக்குழல் மூடி' : 'Epiglottis 6.3'}
               </span>
               <span className="lg:hidden">6.3</span>
+            </NavLink>
+            <NavLink
+              to="/peristalsis"
+              className={linkClass}
+              title={PERISTALSIS_SECTION_TITLE[language]}
+            >
+              <Waves className="h-4 w-4" />
+              <span className="hidden lg:inline">{PERISTALSIS_SHORT_NAV[language]}</span>
+            </NavLink>
+            <NavLink
+              to="/villus"
+              className={linkClass}
+              title={VILLUS_SECTION_TITLE[language]}
+            >
+              <Microscope className="h-4 w-4" />
+              <span className="hidden lg:inline">{VILLUS_SHORT_NAV[language]}</span>
             </NavLink>
             <NavLink to="/quiz" className={linkClass}>
               <BrainCircuit className="h-4 w-4" />
