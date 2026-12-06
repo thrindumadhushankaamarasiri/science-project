@@ -1,0 +1,162 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 440" width="760" height="440">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f8fafc"/>
+      <stop offset="100%" stop-color="#eef4fb"/>
+    </linearGradient>
+    <linearGradient id="wallOuter" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#e58c93"/>
+      <stop offset="50%" stop-color="#f4b6bc"/>
+      <stop offset="100%" stop-color="#d4727b"/>
+    </linearGradient>
+    <linearGradient id="lumenInner" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#b84a56"/>
+      <stop offset="50%" stop-color="#df7884"/>
+      <stop offset="100%" stop-color="#aa3d4a"/>
+    </linearGradient>
+    <radialGradient id="bolusGrad" cx="38%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#eab354"/>
+      <stop offset="55%" stop-color="#c27a2c"/>
+      <stop offset="100%" stop-color="#8c4e18"/>
+    </radialGradient>
+    <marker id="arrowBlue" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#0066CC"/>
+    </marker>
+    <marker id="arrowRed" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#e11d48"/>
+    </marker>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#059669"/>
+    </marker>
+  </defs>
+
+  <!-- Clean Clinical Background -->
+  <rect width="760" height="440" rx="16" fill="url(#bgGrad)" stroke="#dbe3ee" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <text x="380" y="34" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="800" fill="#0A2540">
+    How Food Moves Through the Oesophagus by Peristalsis
+  </text>
+  <text x="380" y="54" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#0066CC">
+    Alternating Muscular Contraction (Behind Bolus) &amp; Relaxation (Ahead of Bolus)
+  </text>
+
+  <!-- STAGE 1: BOLUS IN UPPER OESOPHAGUS -->
+  <g transform="translate(135, 84)">
+    <rect x="-15" y="-6" width="190" height="24" rx="12" fill="#EBF4FF"/>
+    <text x="80" y="10" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#0066CC">
+      Stage 1: Upper Contraction
+    </text>
+
+    <!-- Outer Muscular Wall Cutaway (bulging at y=118, pinched at y=68) -->
+    <path d="M 48,30 C 48,48 56,58 56,70 C 56,82 28,96 28,124 C 28,154 50,168 50,192 L 50,280 C 50,290 110,290 110,280 L 110,192 C 110,168 132,154 132,124 C 132,96 104,82 104,70 C 104,58 112,48 112,30 Z"
+          fill="url(#wallOuter)" stroke="#b84a56" stroke-width="2"/>
+
+    <!-- Inner Folded Lumen Cutaway -->
+    <path d="M 60,30 C 60,48 67,58 67,70 C 67,82 43,96 43,124 C 43,154 62,168 62,192 L 62,280 C 62,286 98,286 98,280 L 98,192 C 98,168 117,154 117,124 C 117,96 93,82 93,70 C 93,58 100,48 100,30 Z"
+          fill="url(#lumenInner)" stroke="#9e3542" stroke-width="1.4"/>
+
+    <!-- Top Elliptical Rim -->
+    <ellipse cx="80" cy="30" rx="32" ry="8" fill="#f7c8cd" stroke="#b84a56" stroke-width="1.8"/>
+    <ellipse cx="80" cy="30" rx="20" ry="4.5" fill="#9c3340"/>
+
+    <!-- Food Bolus (Stage 1) -->
+    <ellipse cx="80" cy="126" rx="32" ry="42" fill="url(#bolusGrad)" stroke="#7c4212" stroke-width="1.5"/>
+    <!-- Textured specks on bolus -->
+    <circle cx="70" cy="112" r="3" fill="#f5cf84" opacity="0.7"/>
+    <circle cx="88" cy="122" r="2.5" fill="#70380e" opacity="0.5"/>
+    <circle cx="76" cy="138" r="3.5" fill="#e5b05a" opacity="0.6"/>
+    <circle cx="91" cy="144" r="2.2" fill="#f5cf84" opacity="0.65"/>
+
+    <!-- Contraction Arrows (Pinching Inward above bolus) -->
+    <line x1="20" y1="68" x2="49" y2="68" stroke="#e11d48" stroke-width="2.5" marker-end="url(#arrowRed)"/>
+    <line x1="140" y1="68" x2="111" y2="68" stroke="#e11d48" stroke-width="2.5" marker-end="url(#arrowRed)"/>
+
+    <!-- Curved Downward Propulsion Arrow -->
+    <path d="M 146,84 Q 158,118 148,150" fill="none" stroke="#0066CC" stroke-width="2.8" marker-end="url(#arrowBlue)"/>
+
+    <!-- Relaxation Arrows (Widening around bolus) -->
+    <line x1="23" y1="126" x2="8" y2="126" stroke="#059669" stroke-width="2.2" marker-end="url(#arrowGreen)"/>
+  </g>
+
+  <!-- Center Transition Arrow -->
+  <g transform="translate(342, 224)">
+    <line x1="0" y1="0" x2="54" y2="0" stroke="#64748b" stroke-width="2.5" stroke-dasharray="5,4" marker-end="url(#arrowBlue)"/>
+    <text x="27" y="-10" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#475569">
+      Wave moves
+    </text>
+    <text x="27" y="18" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#475569">
+      downward
+    </text>
+  </g>
+
+  <!-- STAGE 2: BOLUS PUSHED LOWER TOWARD STOMACH -->
+  <g transform="translate(420, 84)">
+    <rect x="-15" y="-6" width="190" height="24" rx="12" fill="#ECFDF5"/>
+    <text x="80" y="10" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#059669">
+      Stage 2: Bolus Pushed Lower
+    </text>
+
+    <!-- Outer Muscular Wall Cutaway (pinched at y=148, bulging at y=204) -->
+    <path d="M 50,30 L 50,120 C 50,136 57,144 57,154 C 57,166 27,180 27,208 C 27,236 50,248 50,268 L 50,280 C 50,290 110,290 110,280 L 110,268 C 110,248 133,236 133,208 C 133,180 103,166 103,154 C 103,144 110,136 110,120 L 110,30 Z"
+          fill="url(#wallOuter)" stroke="#b84a56" stroke-width="2"/>
+
+    <!-- Inner Folded Lumen Cutaway -->
+    <path d="M 62,30 L 62,120 C 62,136 68,144 68,154 C 68,166 42,180 42,208 C 42,236 62,248 62,268 L 62,280 C 62,286 98,286 98,280 L 98,268 C 98,248 118,236 118,208 C 118,180 92,166 92,154 C 92,144 98,136 98,120 L 98,30 Z"
+          fill="url(#lumenInner)" stroke="#9e3542" stroke-width="1.4"/>
+
+    <!-- Top Elliptical Rim -->
+    <ellipse cx="80" cy="30" rx="30" ry="8" fill="#f7c8cd" stroke="#b84a56" stroke-width="1.8"/>
+    <ellipse cx="80" cy="30" rx="18" ry="4.5" fill="#9c3340"/>
+
+    <!-- Food Bolus (Stage 2) -->
+    <ellipse cx="80" cy="210" rx="32" ry="41" fill="url(#bolusGrad)" stroke="#7c4212" stroke-width="1.5"/>
+    <circle cx="72" cy="196" r="3" fill="#f5cf84" opacity="0.7"/>
+    <circle cx="89" cy="206" r="2.6" fill="#70380e" opacity="0.5"/>
+    <circle cx="75" cy="222" r="3.4" fill="#e5b05a" opacity="0.6"/>
+    <circle cx="90" cy="226" r="2.2" fill="#f5cf84" opacity="0.65"/>
+
+    <!-- Contraction Arrows (Pinching Inward above bolus) -->
+    <line x1="20" y1="152" x2="50" y2="152" stroke="#e11d48" stroke-width="2.5" marker-end="url(#arrowRed)"/>
+    <line x1="140" y1="152" x2="110" y2="152" stroke="#e11d48" stroke-width="2.5" marker-end="url(#arrowRed)"/>
+
+    <!-- Curved Downward Propulsion Arrow -->
+    <path d="M 146,168 Q 158,204 146,238" fill="none" stroke="#0066CC" stroke-width="2.8" marker-end="url(#arrowBlue)"/>
+  </g>
+
+  <!-- Clean Callout Labels (Left & Right Margins) -->
+  <g font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700">
+    <!-- Left labels -->
+    <text x="20" y="154" fill="#e11d48">Contraction</text>
+    <text x="20" y="168" font-size="10" font-weight="600" fill="#64748b">(Muscles squeeze)</text>
+
+    <text x="20" y="212" fill="#059669">Relaxation</text>
+    <text x="20" y="226" font-size="10" font-weight="600" fill="#64748b">(Wall dilates)</text>
+
+    <text x="20" y="294" fill="#0A2540">Collapsed</text>
+    <text x="20" y="308" font-size="10" font-weight="600" fill="#64748b">Oesophagus Lumen</text>
+
+    <!-- Right labels -->
+    <text x="615" y="148" fill="#0A2540">Muscular Wall</text>
+    <text x="615" y="162" font-size="10" font-weight="600" fill="#64748b">Circular &amp; Longitudinal</text>
+
+    <text x="615" y="240" fill="#e11d48">Peristaltic Wave</text>
+    <text x="615" y="254" font-size="10" font-weight="600" fill="#64748b">Provides pushing force</text>
+
+    <text x="615" y="300" fill="#b45309">Food Bolus</text>
+    <text x="615" y="314" font-size="10" font-weight="600" fill="#64748b">Pushed toward stomach</text>
+  </g>
+
+  <!-- Footer Legend Strip -->
+  <g transform="translate(95, 396)">
+    <rect x="0" y="0" width="570" height="30" rx="15" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+    <circle cx="24" cy="15" r="5" fill="#e11d48"/>
+    <text x="35" y="19" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#334155">Contraction Behind</text>
+
+    <circle cx="190" cy="15" r="5" fill="#059669"/>
+    <text x="201" y="19" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#334155">Relaxation Around Bolus</text>
+
+    <circle cx="386" cy="15" r="5" fill="#0066CC"/>
+    <text x="397" y="19" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#334155">Pushed to Stomach</text>
+  </g>
+</svg>
