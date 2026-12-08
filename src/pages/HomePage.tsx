@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useMemo } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import {
   ArrowRight,
@@ -7,14 +7,21 @@ import {
   Box,
   Brain,
   BrainCircuit,
-  Dna,
   FlaskConical,
   Heart,
-  Layers,
   Search,
   Sparkles,
   Stethoscope,
+  Wind,
 } from 'lucide-react';
+import {
+  ALVEOLI_LESSON_SUBTITLE,
+  ALVEOLI_LESSON_TITLE,
+} from '../data/alveoliData';
+import {
+  BELL_JAR_SECTION_TITLE,
+  BELL_JAR_SUBTITLE,
+} from '../data/bellJarData';
 import {
   ALL_ORGANS_BY_SYSTEM,
   SYSTEMS_META,
@@ -28,8 +35,6 @@ import {
   VILLUS_SUBTITLE,
 } from '../data/villusData';
 import { useAppStore, type BodySystemId } from '../store/useAppStore';
-
-type CategoryFilter = 'all' | 'biology' | 'chemistry' | 'physics';
 
 interface UpcomingCard {
   id: string;
@@ -109,19 +114,10 @@ export const HomePage: React.FC = () => {
   const setActiveSystem = useAppStore((s) => s.setActiveSystem);
   const startJourney = useAppStore((s) => s.startJourney);
 
-  const [category, setCategory] = useState<CategoryFilter>('all');
-
-  const totalOrgans =
-    ALL_ORGANS_BY_SYSTEM.digestive.length + ALL_ORGANS_BY_SYSTEM.respiratory.length;
-  const totalExplored =
-    (exploredOrgans.digestive?.length ?? 0) + (exploredOrgans.respiratory?.length ?? 0);
-  const progressPct = Math.round((totalExplored / totalOrgans) * 100);
-
   const normalizedQuery = searchQuery.trim().toLowerCase();
 
   const matchingLiveSystems = useMemo(() => {
     const ids: BodySystemId[] = ['digestive', 'respiratory'];
-    if (category === 'chemistry' || category === 'physics') return [];
     return ids.filter((id) => {
       if (!normalizedQuery) return true;
       const meta = SYSTEMS_META[id];
@@ -132,20 +128,18 @@ export const HomePage: React.FC = () => {
         `${meta.name.en} ${meta.name.si} ${meta.name.ta} ${meta.description.en} ${organNames}`.toLowerCase();
       return haystack.includes(normalizedQuery);
     });
-  }, [category, normalizedQuery]);
+  }, [normalizedQuery]);
 
   const showSwallowingLab = useMemo(() => {
-    if (category === 'chemistry' || category === 'physics') return false;
     if (!normalizedQuery) return true;
     return 'epiglottis swallowing reflex figure 6.3 breathing choking trachea oesophagus pharynx අපිජිහ්විකාව ආහාර ගිලීම'
       .includes(normalizedQuery) ||
       ['epiglottis', 'swallow', '6.3', 'pharynx', 'choking', 'breathing', 'trachea', 'oesophagus'].some(
         (kw) => kw.includes(normalizedQuery) || normalizedQuery.includes(kw)
       );
-  }, [category, normalizedQuery]);
+  }, [normalizedQuery]);
 
   const showPeristalsisLab = useMemo(() => {
-    if (category === 'chemistry' || category === 'physics') return false;
     if (!normalizedQuery) return true;
     const haystack =
       'how food moves through the oesophagus by peristalsis bolus smooth muscle contraction relaxation stomach ක්‍රමාකුංචනය අන්නස්‍රෝතය ආහාර ගුලිය உணவுக்குழாய் பெரிஸ்டால்சிஸ்';
@@ -155,10 +149,9 @@ export const HomePage: React.FC = () => {
         (kw) => kw.includes(normalizedQuery) || normalizedQuery.includes(kw)
       )
     );
-  }, [category, normalizedQuery]);
+  }, [normalizedQuery]);
 
   const showVillusLab = useMemo(() => {
-    if (category === 'chemistry' || category === 'physics') return false;
     if (!normalizedQuery) return true;
     const haystack =
       'structure of a villus in the small intestine villi microvilli lacteal blood capillaries epithelial cells absorption glucose fatty acids glycerol ක්ෂුද්‍රාන්ත්‍රයේ අංගුලිකාවක ව්‍යුහය පයෝලස රුධිර කේශනාලිකා சடைமுளை';
@@ -168,17 +161,40 @@ export const HomePage: React.FC = () => {
         (kw) => kw.includes(normalizedQuery) || normalizedQuery.includes(kw)
       )
     );
-  }, [category, normalizedQuery]);
+  }, [normalizedQuery]);
+
+  const showBellJarLab = useMemo(() => {
+    if (!normalizedQuery) return true;
+    const haystack =
+      'human breathing ventilation using a bell jar lung model activity 6.1 diaphragm balloons y-tube trachea bronchi pressure inspiration expiration ඝණ්ටා සරාව වායු සංසරණය බැලූන් මහා ප්‍රාචීරය மணிச்சாடி சுவாசம்';
+    return (
+      haystack.includes(normalizedQuery) ||
+      ['bell jar', 'breathing', 'ventilation', 'balloon', 'diaphragm', 'lung', '6.1', 'pressure', 'experiment'].some(
+        (kw) => kw.includes(normalizedQuery) || normalizedQuery.includes(kw)
+      )
+    );
+  }, [normalizedQuery]);
+
+  const showAlveoliLab = useMemo(() => {
+    if (!normalizedQuery) return true;
+    const haystack =
+      'gas exchange in alveoli alveolar sacs capillaries bronchiole cartilage rings oxygen o2 carbon dioxide co2 water vapour diffusion respiratory surface ගර්ත තුළ සිදුවන වායු හුවමාරුව වාතකෝෂ රුධිර කේශනාලිකා කාටිලේජ මුදු විසරණය ශ්වසන පෘෂ්ඨය சிற்றறைகள் வாயுப் பரிமாற்றம்';
+    return (
+      haystack.includes(normalizedQuery) ||
+      ['alveoli', 'alveolus', 'gas exchange', 'diffusion', 'capillary', 'oxygen', 'co2', 'respiratory surface', 'bronchiole', 'cartilage'].some(
+        (kw) => kw.includes(normalizedQuery) || normalizedQuery.includes(kw)
+      )
+    );
+  }, [normalizedQuery]);
 
   const matchingUpcoming = useMemo(() => {
     return UPCOMING_MODULES.filter((mod) => {
-      if (category !== 'all' && mod.branch !== category) return false;
       if (!normalizedQuery) return true;
       return `${mod.title} ${mod.description} ${mod.grade}`
         .toLowerCase()
         .includes(normalizedQuery);
     });
-  }, [category, normalizedQuery]);
+  }, [normalizedQuery]);
 
   const openSystem = (
     system: BodySystemId,
@@ -189,102 +205,22 @@ export const HomePage: React.FC = () => {
     navigate(route);
   };
 
-  const sidebarItems: {
-    id: CategoryFilter;
-    label: string;
-    count: number;
-    icon: React.ComponentType<{ className?: string }>;
-  }[] = [
-    { id: 'all', label: 'Explore All', count: 5 + UPCOMING_MODULES.length, icon: Layers },
-    { id: 'biology', label: 'Biology (Human Body)', count: 8, icon: Dna },
-    { id: 'chemistry', label: 'Chemistry', count: 1, icon: FlaskConical },
-    { id: 'physics', label: 'Physics', count: 1, icon: Atom },
-  ];
-
   return (
-    <div className="mx-auto flex max-w-[1440px] flex-col gap-6 px-4 py-6 sm:px-6 lg:flex-row">
-      {/* Left BioDigital-Style Filter Sidebar */}
-      <aside className="w-full shrink-0 lg:w-64">
-        <div className="sticky top-20 space-y-4">
-          {/* Mobile Search Bar */}
-          <div className="relative md:hidden">
-            <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
-            <input
-              type="text"
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Search anatomy, organs, enzymes..."
-              className="w-full rounded-xl border border-slate-200 bg-white py-2.5 pl-10 pr-4 text-xs font-medium text-slate-800 shadow-sm focus:border-[#0066CC] focus:outline-none"
-            />
-          </div>
+    <div className="mx-auto max-w-[1440px] space-y-8 px-4 py-6 sm:px-6">
+      {/* Mobile Search Bar */}
+      <div className="relative md:hidden">
+        <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+        <input
+          type="text"
+          value={searchQuery}
+          onChange={(e) => setSearchQuery(e.target.value)}
+          placeholder="Search lessons, organs, enzymes..."
+          className="w-full rounded-xl border border-slate-200 bg-white py-2.5 pl-10 pr-4 text-xs font-medium text-slate-800 shadow-sm focus:border-[#0066CC] focus:outline-none"
+        />
+      </div>
 
-          {/* Categories Menu */}
-          <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
-            <div className="mb-3 px-2 text-[11px] font-bold uppercase tracking-wider text-slate-400">
-              Anatomy &amp; Science Library
-            </div>
-            <nav className="space-y-1">
-              {sidebarItems.map((item) => {
-                const active = category === item.id;
-                return (
-                  <button
-                    key={item.id}
-                    type="button"
-                    onClick={() => setCategory(item.id)}
-                    className={`flex w-full items-center justify-between rounded-xl px-3 py-2.5 text-left text-xs font-semibold transition-all ${
-                      active
-                        ? 'bg-[#EBF4FF] text-[#0066CC]'
-                        : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900'
-                    }`}
-                  >
-                    <span className="flex items-center gap-2.5">
-                      <item.icon
-                        className={`h-4 w-4 ${active ? 'text-[#0066CC]' : 'text-slate-400'}`}
-                      />
-                      {item.label}
-                    </span>
-                    <span
-                      className={`rounded-full px-2 py-0.5 text-[10px] font-bold ${
-                        active ? 'bg-[#0066CC] text-white' : 'bg-slate-100 text-slate-500'
-                      }`}
-                    >
-                      {item.count}
-                    </span>
-                  </button>
-                );
-              })}
-            </nav>
-          </div>
-
-          {/* Study Progress Summary Card */}
-          <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
-            <div className="flex items-center justify-between text-xs font-bold text-[#0A2540]">
-              <span>Your O/L Mastery</span>
-              <span className="text-[#0066CC]">{progressPct}%</span>
-            </div>
-            <div className="mt-2 h-2 w-full overflow-hidden rounded-full bg-slate-100">
-              <div
-                className="h-full rounded-full bg-gradient-to-r from-[#0066CC] to-[#0EA5E9] transition-all duration-500"
-                style={{ width: `${progressPct}%` }}
-              />
-            </div>
-            <p className="mt-2 text-[11px] text-slate-500">
-              {totalExplored} of {totalOrgans} interactive 3D organs studied across Biology systems.
-            </p>
-            <button
-              type="button"
-              onClick={() => openSystem('digestive', '/quiz')}
-              className="mt-3 inline-flex w-full items-center justify-center gap-1.5 rounded-xl border border-[#0066CC]/25 bg-[#EBF4FF] px-3 py-2 text-xs font-bold text-[#0066CC] transition hover:bg-[#0066CC] hover:text-white"
-            >
-              <BrainCircuit className="h-3.5 w-3.5" />
-              Practice 3D Quiz
-            </button>
-          </div>
-        </div>
-      </aside>
-
-      {/* Main Right Explore Catalog */}
-      <div className="min-w-0 flex-1 space-y-8">
+      {/* Clean Full-Width Explore Catalog */}
+      <div className="min-w-0 space-y-8">
         {/* Clean Bright BioDigital Hero Banner */}
         <section className="relative overflow-hidden rounded-2xl border border-slate-200 bg-gradient-to-r from-[#EBF4FF] via-white to-[#F0F9FF] p-6 shadow-sm sm:p-8">
           <div className="flex flex-col justify-between gap-6 md:flex-row md:items-center">
@@ -328,6 +264,14 @@ export const HomePage: React.FC = () => {
                 >
                   Explore Respiratory System 3D
                 </button>
+                <button
+                  type="button"
+                  onClick={() => openSystem('digestive', '/quiz')}
+                  className="inline-flex items-center gap-2 rounded-xl border border-[#0066CC]/25 bg-white px-5 py-2.5 text-xs font-bold text-[#0066CC] transition hover:bg-[#0066CC] hover:text-white"
+                >
+                  <BrainCircuit className="h-4 w-4" />
+                  Practice 3D Quiz
+                </button>
               </div>
             </div>
 
@@ -354,7 +298,7 @@ export const HomePage: React.FC = () => {
         </section>
 
         {/* Featured Interactive 3D Systems Grid (BioDigital Explore Cards) */}
-        {(matchingLiveSystems.length > 0 || showSwallowingLab || showPeristalsisLab || showVillusLab) && (
+        {(matchingLiveSystems.length > 0 || showSwallowingLab || showPeristalsisLab || showVillusLab || showBellJarLab || showAlveoliLab) && (
           <section>
             <div className="mb-4 flex items-center justify-between">
               <div>
@@ -369,7 +313,9 @@ export const HomePage: React.FC = () => {
                 {matchingLiveSystems.length +
                   (showSwallowingLab ? 1 : 0) +
                   (showPeristalsisLab ? 1 : 0) +
-                  (showVillusLab ? 1 : 0)}{' '}
+                  (showVillusLab ? 1 : 0) +
+                  (showBellJarLab ? 1 : 0) +
+                  (showAlveoliLab ? 1 : 0)}{' '}
                 Live 3D Labs
               </span>
             </div>
@@ -587,6 +533,94 @@ export const HomePage: React.FC = () => {
                   </div>
                 </Link>
               )}
+
+              {/* Standalone Section: Human Breathing (Ventilation) Using a Bell Jar Lung Model */}
+              {showBellJarLab && (
+                <Link
+                  to="/bell-jar"
+                  className="group flex flex-col overflow-hidden rounded-2xl border border-sky-200 bg-white shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-[#0066CC]/50 hover:shadow-lg"
+                >
+                  <div className="relative flex h-56 items-center justify-center overflow-hidden border-b border-slate-100 bg-gradient-to-b from-[#F0F9FF] to-[#F8FAFC] p-4">
+                    <img
+                      src="/diagrams/bell-jar-diagram.svg"
+                      alt={BELL_JAR_SECTION_TITLE.en}
+                      className="h-full w-full object-contain transition-transform duration-300 group-hover:scale-105"
+                    />
+                    <span className="absolute left-3.5 top-3.5 inline-flex items-center gap-1 rounded-full bg-sky-600 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wide text-white shadow-sm">
+                      <FlaskConical className="h-3 w-3" /> 3D Virtual Practical
+                    </span>
+                    <div className="pointer-events-none absolute inset-0 flex items-center justify-center bg-[#0A2540]/0 opacity-0 transition-all duration-200 group-hover:bg-[#0A2540]/15 group-hover:opacity-100">
+                      <span className="inline-flex items-center gap-1.5 rounded-full bg-[#0066CC] px-4 py-2 text-xs font-bold text-white shadow-lg">
+                        Try Virtual Bell Jar Lab <ArrowRight className="h-3.5 w-3.5" />
+                      </span>
+                    </div>
+                  </div>
+
+                  <div className="flex flex-1 flex-col justify-between p-5">
+                    <div>
+                      <div className="text-[11px] font-bold uppercase tracking-wider text-sky-700">
+                        Grade 11 • Hands-On 3D Experiment
+                      </div>
+                      <h3 className="mt-1 text-lg font-extrabold leading-snug text-[#0A2540] group-hover:text-[#0066CC]">
+                        {BELL_JAR_SECTION_TITLE[language]}
+                      </h3>
+                      <p className="mt-1.5 line-clamp-2 text-xs leading-relaxed text-slate-600">
+                        {BELL_JAR_SUBTITLE[language]}
+                      </p>
+                    </div>
+
+                    <div className="mt-5 flex items-center gap-2.5 border-t border-slate-100 pt-4">
+                      <span className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl bg-[#0066CC] px-4 py-2 text-xs font-bold text-white transition group-hover:bg-[#0052A3]">
+                        Launch Virtual Bell Jar Lab <ArrowRight className="h-3.5 w-3.5" />
+                      </span>
+                    </div>
+                  </div>
+                </Link>
+              )}
+
+              {/* Unified 2-Section Lesson: Gas Exchange in Alveoli */}
+              {showAlveoliLab && (
+                <Link
+                  to="/alveoli"
+                  className="group flex flex-col overflow-hidden rounded-2xl border border-indigo-200 bg-white shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-[#0066CC]/50 hover:shadow-lg"
+                >
+                  <div className="relative flex h-56 items-center justify-center overflow-hidden border-b border-slate-100 bg-gradient-to-b from-[#EEF2FF] to-[#F8FAFC] p-4">
+                    <img
+                      src="/diagrams/alveolus-exchange-diagram.svg"
+                      alt={ALVEOLI_LESSON_TITLE.en}
+                      className="h-full w-full object-contain transition-transform duration-300 group-hover:scale-105"
+                    />
+                    <span className="absolute left-3.5 top-3.5 inline-flex items-center gap-1 rounded-full bg-indigo-600 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wide text-white shadow-sm">
+                      <Wind className="h-3 w-3" /> 2-in-1 3D Lesson
+                    </span>
+                    <div className="pointer-events-none absolute inset-0 flex items-center justify-center bg-[#0A2540]/0 opacity-0 transition-all duration-200 group-hover:bg-[#0A2540]/15 group-hover:opacity-100">
+                      <span className="inline-flex items-center gap-1.5 rounded-full bg-[#0066CC] px-4 py-2 text-xs font-bold text-white shadow-lg">
+                        Open Alveoli 3D Lesson <ArrowRight className="h-3.5 w-3.5" />
+                      </span>
+                    </div>
+                  </div>
+
+                  <div className="flex flex-1 flex-col justify-between p-5">
+                    <div>
+                      <div className="text-[11px] font-bold uppercase tracking-wider text-indigo-700">
+                        Grade 11 • 2 Selectable 3D Sections
+                      </div>
+                      <h3 className="mt-1 text-lg font-extrabold leading-snug text-[#0A2540] group-hover:text-[#0066CC]">
+                        {ALVEOLI_LESSON_TITLE[language]}
+                      </h3>
+                      <p className="mt-1.5 line-clamp-2 text-xs leading-relaxed text-slate-600">
+                        {ALVEOLI_LESSON_SUBTITLE[language]}
+                      </p>
+                    </div>
+
+                    <div className="mt-5 flex items-center gap-2.5 border-t border-slate-100 pt-4">
+                      <span className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl bg-[#0066CC] px-4 py-2 text-xs font-bold text-white transition group-hover:bg-[#0052A3]">
+                        Launch Alveoli 3D Lesson <ArrowRight className="h-3.5 w-3.5" />
+                      </span>
+                    </div>
+                  </div>
+                </Link>
+              )}
             </div>
           </section>
         )}
@@ -635,6 +669,8 @@ export const HomePage: React.FC = () => {
           !showSwallowingLab &&
           !showPeristalsisLab &&
           !showVillusLab &&
+          !showBellJarLab &&
+          !showAlveoliLab &&
           matchingUpcoming.length === 0 && (
             <div className="rounded-2xl border border-slate-200 bg-white p-10 text-center shadow-sm">
               <p className="text-sm font-bold text-[#0A2540]">
@@ -645,13 +681,10 @@ export const HomePage: React.FC = () => {
               </p>
               <button
                 type="button"
-                onClick={() => {
-                  setSearchQuery('');
-                  setCategory('all');
-                }}
+                onClick={() => setSearchQuery('')}
                 className="mt-4 rounded-xl bg-[#0066CC] px-4 py-2 text-xs font-bold text-white hover:bg-[#0052A3]"
               >
-                Reset Filters
+                Clear Search
               </button>
             </div>
           )}

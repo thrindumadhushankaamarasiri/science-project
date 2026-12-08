@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 440" width="760" height="440">
+  <defs>
+    <linearGradient id="bgAlv2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f8fafc"/>
+      <stop offset="100%" stop-color="#eef5fc"/>
+    </linearGradient>
+    <radialGradient id="cavityBlue" cx="50%" cy="48%" r="55%">
+      <stop offset="0%" stop-color="#e0f2fe"/>
+      <stop offset="100%" stop-color="#bae6fd"/>
+    </radialGradient>
+    <marker id="arrRed2" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arrBlue2" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#2563eb"/>
+    </marker>
+  </defs>
+
+  <rect width="760" height="440" rx="16" fill="url(#bgAlv2)" stroke="#dbe3ee" stroke-width="1.5"/>
+
+  <text x="380" y="34" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="800" fill="#0A2540">
+    Gas Exchange Between an Alveolus and a Blood Capillary
+  </text>
+  <text x="380" y="53" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#0066CC">
+    Respiratory Surface = Thin Moist Alveolar Wall • Gas Exchange by Diffusion (O₂ In / CO₂ &amp; Water Vapour Out)
+  </text>
+
+  <!-- Wrapping U-Shaped Blood Capillary Tube -->
+  <g transform="translate(380, 224)">
+    <!-- Outer capillary wall -->
+    <path d="M -178,-95 C -132,-95 -126,-62 -128,-10 C -132,96 -66,144 0,144 C 72,144 134,90 128,-10 C 124,-66 86,-106 72,-142"
+          fill="none" stroke="#f5d0d6" stroke-width="46" stroke-linecap="round"/>
+    <path d="M -178,-95 C -132,-95 -126,-62 -128,-10 C -132,96 -66,144 0,144 C 72,144 134,90 128,-10 C 124,-66 86,-106 72,-142"
+          fill="none" stroke="#fef3c7" stroke-width="34" stroke-linecap="round"/>
+    <path d="M -178,-95 C -132,-95 -126,-62 -128,-10 C -132,96 -66,144 0,144 C 72,144 134,90 128,-10 C 124,-66 86,-106 72,-142"
+          fill="none" stroke="#c08497" stroke-width="1.6" stroke-dasharray="none"/>
+
+    <!-- Flowing Red Blood Cells (Blue-Purple Deoxygenated -> Crimson Oxygenated!) -->
+    <ellipse cx="-142" cy="-84" rx="14" ry="8" fill="#4f46e5" transform="rotate(35 -142 -84)"/>
+    <ellipse cx="-128" cy="-34" rx="14" ry="8" fill="#5b21b6" transform="rotate(82 -128 -34)"/>
+    <ellipse cx="-116" cy="24" rx="14" ry="8" fill="#6d28d9" transform="rotate(64 -116 24)"/>
+    <ellipse cx="-82" cy="88" rx="14" ry="8" fill="#7e22ce" transform="rotate(38 -82 88)"/>
+    <ellipse cx="-26" cy="132" rx="14" ry="8" fill="#9333ea" transform="rotate(12 -26 132)"/>
+    <ellipse cx="34" cy="134" rx="14" ry="8" fill="#be185d" transform="rotate(-14 34 134)"/>
+    <ellipse cx="86" cy="96" rx="14" ry="8" fill="#dc2626" transform="rotate(-42 86 96)"/>
+    <ellipse cx="122" cy="36" rx="14" ry="8" fill="#dc2626" transform="rotate(-74 122 36)"/>
+    <ellipse cx="126" cy="-24" rx="14" ry="8" fill="#ef4444" transform="rotate(-94 126 -24)"/>
+    <ellipse cx="102" cy="-84" rx="14" ry="8" fill="#ef4444" transform="rotate(-120 102 -84)"/>
+
+    <!-- Central Single Cutaway Alveolus Bulb -->
+    <path d="M -38,-146 L -38,-92 C -82,-76 -104,-34 -104,10 C -104,68 -58,108 0,108 C 58,108 104,68 104,10 C 104,-34 82,-76 38,-92 L 38,-146 Z"
+          fill="#f7c8cf" stroke="#b85464" stroke-width="2.2"/>
+    <path d="M -26,-146 L -26,-86 C -68,-72 -90,-32 -90,10 C -90,60 -50,94 0,94 C 50,94 90,60 90,10 C 90,-32 68,-72 26,-86 L 26,-146 Z"
+          fill="url(#cavityBlue)" stroke="#7dd3fc" stroke-width="2"/>
+
+    <!-- O2 Diffusion Arrows (Red: Down into alveolus -> across wall into blood!) -->
+    <path d="M -12,-140 L -12,-35" fill="none" stroke="#dc2626" stroke-width="3.2" marker-end="url(#arrRed2)"/>
+    <path d="M -14,-10 Q -28,60 -56,114" fill="none" stroke="#dc2626" stroke-width="3" marker-end="url(#arrRed2)"/>
+    <path d="M -8,-8 Q -6,58 -16,120" fill="none" stroke="#dc2626" stroke-width="3" marker-end="url(#arrRed2)"/>
+    <text x="-28" y="22" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="800" fill="#dc2626">O₂</text>
+
+    <!-- CO2 & Water Vapour Diffusion Arrows (Blue: From blood -> across wall -> out top!) -->
+    <path d="M 96,46 Q 64,26 30,22" fill="none" stroke="#2563eb" stroke-width="3" marker-end="url(#arrBlue2)"/>
+    <path d="M 78,86 Q 48,54 26,32" fill="none" stroke="#2563eb" stroke-width="3" marker-end="url(#arrBlue2)"/>
+    <path d="M 16,12 Q 14,-54 14,-138" fill="none" stroke="#2563eb" stroke-width="3.2" marker-end="url(#arrBlue2)"/>
+    <text x="16" y="34" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="800" fill="#1d4ed8">CO₂</text>
+    <text x="-6" y="-50" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10" font-weight="700" fill="#0369a1">H₂O Vapour</text>
+
+    <!-- Blood flow entry & exit arrows -->
+    <line x1="-220" y1="-95" x2="-185" y2="-95" stroke="#4f46e5" stroke-width="3" marker-end="url(#arrBlue2)"/>
+    <path d="M 70,-144 Q 68,-164 90,-166" fill="none" stroke="#dc2626" stroke-width="3" marker-end="url(#arrRed2)"/>
+  </g>
+
+  <!-- Clear Margin Labels -->
+  <g font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700">
+    <text x="148" y="122" text-anchor="end" fill="#4f46e5">Deoxygenated Blood</text>
+    <text x="148" y="137" text-anchor="end" font-size="10" font-weight="600" fill="#64748b">(High CO₂, Low O₂)</text>
+
+    <text x="530" y="96" fill="#dc2626">Oxygenated Blood</text>
+    <text x="530" y="111" font-size="10" font-weight="600" fill="#64748b">(Rich in O₂ → Heart)</text>
+
+    <text x="195" y="366" text-anchor="end" fill="#b91c1c">O₂ Diffuses Into Blood</text>
+    <text x="565" y="366" fill="#1d4ed8">CO₂ &amp; H₂O Diffuse Out</text>
+  </g>
+
+  <!-- Footer -->
+  <g transform="translate(80, 398)">
+    <rect width="600" height="28" rx="14" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+    <text x="300" y="18" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.8" font-weight="700" fill="#334155">
+      Section 2 of 2 • Red Blood Cells shift from purple-blue to bright crimson-red as O₂ diffuses in!
+    </text>
+  </g>
+</svg>

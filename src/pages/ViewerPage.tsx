@@ -5,6 +5,7 @@ import {
   CheckCircle2,
   Eye,
   FileImage,
+  FlaskConical,
   Layers,
   Menu,
   Microscope,
@@ -17,9 +18,12 @@ import {
   User,
   Utensils,
   Waves,
+  Wind,
   X,
   ZoomIn,
 } from 'lucide-react';
+import { ALVEOLI_LESSON_TITLE } from '../data/alveoliData';
+import { BELL_JAR_SECTION_TITLE } from '../data/bellJarData';
 import { PERISTALSIS_SECTION_TITLE } from '../data/peristalsisData';
 import { VILLUS_SECTION_TITLE } from '../data/villusData';
 import DigestiveModel from '../components/3d/DigestiveModel';
@@ -288,6 +292,28 @@ export const ViewerPage: React.FC = () => {
                 >
                   <Microscope className="h-3.5 w-3.5 shrink-0 text-emerald-600" />
                   <span className="truncate">{VILLUS_SECTION_TITLE[language]}</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setOpenMenu(null);
+                    navigate('/bell-jar');
+                  }}
+                  className="flex w-full items-center gap-2 rounded-xl border border-sky-200 bg-sky-50/60 px-3 py-2 text-left text-xs font-bold text-sky-900 transition hover:border-sky-400 hover:bg-sky-100/70"
+                >
+                  <FlaskConical className="h-3.5 w-3.5 shrink-0 text-sky-600" />
+                  <span className="truncate">{BELL_JAR_SECTION_TITLE[language]}</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setOpenMenu(null);
+                    navigate('/alveoli');
+                  }}
+                  className="flex w-full items-center gap-2 rounded-xl border border-indigo-200 bg-indigo-50/60 px-3 py-2 text-left text-xs font-bold text-indigo-900 transition hover:border-indigo-400 hover:bg-indigo-100/70"
+                >
+                  <Wind className="h-3.5 w-3.5 shrink-0 text-indigo-600" />
+                  <span className="truncate">{ALVEOLI_LESSON_TITLE[language]}</span>
                 </button>
               </div>
 
