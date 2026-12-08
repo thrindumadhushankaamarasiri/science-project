@@ -1,6 +1,8 @@
 import React, { useEffect } from 'react';
 import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import NavBar from './components/layout/NavBar';
+import AlveoliPage from './pages/AlveoliPage';
+import BellJarPage from './pages/BellJarPage';
 import HomePage from './pages/HomePage';
 import PeristalsisPage from './pages/PeristalsisPage';
 import QuizPage from './pages/QuizPage';
@@ -29,6 +31,8 @@ export const App: React.FC = () => {
             <Route path="/swallowing" element={<SwallowingPage />} />
             <Route path="/peristalsis" element={<PeristalsisPage />} />
             <Route path="/villus" element={<VillusPage />} />
+            <Route path="/bell-jar" element={<BellJarPage />} />
+            <Route path="/alveoli" element={<AlveoliPage />} />
             <Route path="/quiz" element={<QuizPage />} />
             <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>

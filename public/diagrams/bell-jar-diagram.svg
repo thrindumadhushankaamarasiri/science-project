@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 440" width="780" height="440">
+  <defs>
+    <linearGradient id="bgBell" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f8fafc"/>
+      <stop offset="100%" stop-color="#eef5fc"/>
+    </linearGradient>
+    <linearGradient id="glassFill" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#e0f2fe" stop-opacity="0.55"/>
+      <stop offset="45%" stop-color="#ffffff" stop-opacity="0.25"/>
+      <stop offset="100%" stop-color="#bae6fd" stop-opacity="0.5"/>
+    </linearGradient>
+    <radialGradient id="balloonRed" cx="35%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#f87171"/>
+      <stop offset="55%" stop-color="#dc2626"/>
+      <stop offset="100%" stop-color="#991b1b"/>
+    </radialGradient>
+    <marker id="arrSky" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#0066CC"/>
+    </marker>
+    <marker id="arrGrn" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#059669"/>
+    </marker>
+  </defs>
+
+  <rect width="780" height="440" rx="16" fill="url(#bgBell)" stroke="#dbe3ee" stroke-width="1.5"/>
+
+  <text x="390" y="32" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15.5" font-weight="800" fill="#0A2540">
+    Human Breathing (Ventilation) Using a Bell Jar Lung Model
+  </text>
+  <text x="390" y="51" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#0066CC">
+    Bell Jar = Thoracic Cavity • Y-Tube = Trachea &amp; Bronchi • Balloons = Lungs • Rubber Sheet = Diaphragm
+  </text>
+
+  <!-- LEFT: EXPIRATION (PUSH RUBBER SHEET UP -> BALLOONS DEFLATE) -->
+  <g transform="translate(86, 72)">
+    <rect x="20" y="0" width="210" height="24" rx="12" fill="#FFF1F2"/>
+    <text x="125" y="16" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="800" fill="#be123c">
+      (a) Push Up → Expiration (Deflate)
+    </text>
+
+    <!-- Air OUT arrow above Y-tube -->
+    <line x1="125" y1="60" x2="125" y2="33" stroke="#0066CC" stroke-width="2.6" marker-end="url(#arrSky)"/>
+
+    <!-- Bell Jar Outline -->
+    <path d="M 96,76 L 96,98 C 96,112 46,120 46,158 L 46,274 L 204,274 L 204,158 C 204,120 154,112 154,98 L 154,76 Z"
+          fill="url(#glassFill)" stroke="#0284c7" stroke-width="2.4"/>
+
+    <!-- Rubber Stopper -->
+    <rect x="94" y="66" width="62" height="22" rx="4" fill="#64748b" stroke="#334155" stroke-width="1.6"/>
+
+    <!-- Glass Y-Tube -->
+    <path d="M 118,52 L 118,148 L 88,176 L 97,184 L 125,157 L 153,184 L 162,176 L 132,148 L 132,52 Z"
+          fill="#e0f2fe" stroke="#0369a1" stroke-width="1.8"/>
+
+    <!-- Deflated Wrinkled Red Balloons -->
+    <path d="M 90,176 C 72,188 76,228 88,236 C 98,232 100,198 97,182 Z" fill="url(#balloonRed)" stroke="#7f1d1d" stroke-width="1.5"/>
+    <path d="M 160,176 C 178,188 174,228 162,236 C 152,232 150,198 153,182 Z" fill="url(#balloonRed)" stroke="#7f1d1d" stroke-width="1.5"/>
+
+    <!-- Rubber bands on balloons -->
+    <line x1="87" y1="176" x2="98" y2="184" stroke="#1e293b" stroke-width="4" stroke-linecap="round"/>
+    <line x1="163" y1="176" x2="152" y2="184" stroke="#1e293b" stroke-width="4" stroke-linecap="round"/>
+
+    <!-- Bottom Rubber Membrane (Pushed UP dome!) -->
+    <path d="M 46,274 Q 125,244 204,274" fill="#a7f3d0" fill-opacity="0.7" stroke="#059669" stroke-width="2.8"/>
+    <ellipse cx="125" cy="274" rx="79" ry="10" fill="none" stroke="#059669" stroke-width="2"/>
+    <line x1="125" y1="304" x2="125" y2="268" stroke="#059669" stroke-width="2.6" marker-end="url(#arrGrn)"/>
+    <text x="125" y="320" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#475569">
+      Volume ↓ • Pressure ↑ → Air OUT
+    </text>
+  </g>
+
+  <!-- RIGHT: INSPIRATION (PULL RUBBER SHEET DOWN -> BALLOONS INFLATE) -->
+  <g transform="translate(432, 72)">
+    <rect x="20" y="0" width="210" height="24" rx="12" fill="#ECFDF5"/>
+    <text x="125" y="16" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="800" fill="#047857">
+      (b) Pull Down → Inspiration (Inflate)
+    </text>
+
+    <!-- Air IN arrow above Y-tube -->
+    <line x1="125" y1="31" x2="125" y2="58" stroke="#0066CC" stroke-width="2.6" marker-end="url(#arrSky)"/>
+
+    <!-- Bell Jar Outline -->
+    <path d="M 96,76 L 96,98 C 96,112 46,120 46,158 L 46,274 L 204,274 L 204,158 C 204,120 154,112 154,98 L 154,76 Z"
+          fill="url(#glassFill)" stroke="#0284c7" stroke-width="2.4"/>
+
+    <!-- Rubber Stopper -->
+    <rect x="94" y="66" width="62" height="22" rx="4" fill="#64748b" stroke="#334155" stroke-width="1.6"/>
+
+    <!-- Glass Y-Tube -->
+    <path d="M 118,52 L 118,148 L 88,176 L 97,184 L 125,157 L 153,184 L 162,176 L 132,148 L 132,52 Z"
+          fill="#e0f2fe" stroke="#0369a1" stroke-width="1.8"/>
+
+    <!-- Inflated Swollen Red Balloons -->
+    <ellipse cx="83" cy="212" rx="28" ry="36" fill="url(#balloonRed)" stroke="#7f1d1d" stroke-width="1.6"/>
+    <ellipse cx="167" cy="212" rx="28" ry="36" fill="url(#balloonRed)" stroke="#7f1d1d" stroke-width="1.6"/>
+
+    <!-- Rubber bands on balloons -->
+    <line x1="87" y1="176" x2="98" y2="184" stroke="#1e293b" stroke-width="4" stroke-linecap="round"/>
+    <line x1="163" y1="176" x2="152" y2="184" stroke="#1e293b" stroke-width="4" stroke-linecap="round"/>
+
+    <!-- Bottom Rubber Membrane (Pulled DOWN funnel!) -->
+    <path d="M 46,274 Q 125,318 204,274" fill="#a7f3d0" fill-opacity="0.7" stroke="#059669" stroke-width="2.8"/>
+    <ellipse cx="125" cy="274" rx="79" ry="10" fill="none" stroke="#059669" stroke-width="2"/>
+    <circle cx="125" cy="298" r="6" fill="#059669"/>
+    <line x1="178" y1="286" x2="178" y2="314" stroke="#059669" stroke-width="2.6" marker-end="url(#arrGrn)"/>
+    <text x="125" y="328" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#047857">
+      Volume ↑ • Pressure ↓ → Air IN
+    </text>
+  </g>
+
+  <!-- Footer Summary Strip -->
+  <g transform="translate(55, 400)">
+    <rect x="0" y="0" width="670" height="28" rx="14" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+    <text x="335" y="18" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.8" font-weight="700" fill="#334155">
+      Interactive 3D Lab: Grab &amp; Pull the Rubber Sheet • Assemble All 5 Materials • Test an Airtight Leak!
+    </text>
+  </g>
+</svg>
