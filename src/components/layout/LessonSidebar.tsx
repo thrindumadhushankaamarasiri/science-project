@@ -8,6 +8,7 @@ import {
   ChevronDown,
   ChevronRight,
   Compass,
+  Droplets,
   FlaskConical,
   Microscope,
   Sparkles,
@@ -22,7 +23,7 @@ import { PERISTALSIS_SECTION_TITLE } from '../../data/peristalsisData';
 import { VILLUS_SECTION_TITLE } from '../../data/villusData';
 import { useAppStore, type BodySystemId, type Language } from '../../store/useAppStore';
 
-export type CurriculumUnitId = 'digestive' | 'respiratory';
+export type CurriculumUnitId = 'digestive' | 'respiratory' | 'excretory';
 
 interface LessonNavItem {
   id: string;
@@ -156,6 +157,37 @@ export const CURRICULUM_UNITS: CurriculumUnit[] = [
       },
     ],
   },
+  {
+    id: 'excretory',
+    title: {
+      en: 'Human Excretory System',
+      si: 'බහිස්ස්‍රාවී පද්ධතිය',
+      ta: 'மனித வெளியேற்றத் தொகுதி',
+    },
+    shortTitle: {
+      en: 'Excretory',
+      si: 'බහිස්ස්‍රාවය',
+      ta: 'வெளியேற்றம்',
+    },
+    gradeHint: {
+      en: 'Grade 11 • Unit 6',
+      si: '11 ශ්‍රේණිය • 6 ඒකවය',
+      ta: 'தரம் 11 • அலகு 6',
+    },
+    accentDot: 'bg-amber-500',
+    items: [
+      {
+        id: 'urinary-3d',
+        route: '/viewer',
+        system: 'urinary',
+        title: SYSTEMS_META.urinary.name,
+        tag: { en: '3D System • Fig 6.12', si: '3D පද්ධතිය • 6.12', ta: '3D தொகுதி • 6.12' },
+        tagClass: 'bg-amber-50 text-amber-700',
+        icon: Droplets,
+        iconBg: 'bg-amber-50 text-amber-600',
+      },
+    ],
+  },
 ];
 
 export function detectActiveUnit(
@@ -164,6 +196,7 @@ export function detectActiveUnit(
 ): CurriculumUnitId {
   if (pathname === '/bell-jar' || pathname === '/alveoli') return 'respiratory';
   if (pathname === '/viewer' && activeSystem === 'respiratory') return 'respiratory';
+  if (pathname === '/viewer' && activeSystem === 'urinary') return 'excretory';
   return 'digestive';
 }
 
@@ -461,7 +494,7 @@ export const LessonSidebar: React.FC<LessonSidebarProps> = ({ isOpen, onClose })
                 ? 'තවත් O/L ජීව, රසායන හා භෞතික විද්‍යා පාඩම් ළඟදීම'
                 : language === 'ta'
                   ? 'மேலும் O/L உயிரியல், இரசாயனவியல், பௌதிகவியல் பாடங்கள் விரைவில்'
-                  : 'Heart, Kidney, Brain, Chemistry & Physics units coming soon'}
+                  : 'Heart, Brain, Chemistry & Physics units coming soon'}
             </span>
           </div>
         </div>

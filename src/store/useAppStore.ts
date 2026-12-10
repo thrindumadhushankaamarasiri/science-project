@@ -2,7 +2,7 @@ import { create } from 'zustand';
 import { DIGESTION_JOURNEY_STEPS, type MealType } from '../data/digestionJourneyData';
 
 export type Language = 'en' | 'si' | 'ta';
-export type BodySystemId = 'digestive' | 'respiratory';
+export type BodySystemId = 'digestive' | 'respiratory' | 'urinary';
 export type CanvasBgMode = 'light' | 'soft' | 'dark';
 export type CameraViewSide = 'anterior' | 'posterior';
 export type JourneySpeed = 0.5 | 1 | 1.5;
@@ -86,6 +86,7 @@ export const useAppStore = create<AppState>((set) => ({
   exploredOrgans: {
     digestive: [],
     respiratory: [],
+    urinary: [],
   },
   cameraResetCount: 0,
 

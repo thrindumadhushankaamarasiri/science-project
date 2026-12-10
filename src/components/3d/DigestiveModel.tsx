@@ -198,6 +198,9 @@ export const DigestiveModel: React.FC<DigestiveModelProps> = ({
           (entry.id === 'gallbladder' || entry.id === 'pancreas')
         ) {
           targetOpacity = 0.95;
+        } else if (activeSystem === 'urinary' && !selectedOrgan) {
+          // Slim, overlapping vessels & tubes: keep a clear glass-like view of the whole system
+          targetOpacity = 0.5;
         } else {
           targetOpacity = 0.14;
         }
@@ -432,5 +435,6 @@ export const DigestiveModel: React.FC<DigestiveModelProps> = ({
 
 useGLTF.preload('/models/digestive_system.glb');
 useGLTF.preload('/models/respiratory_system.glb');
+useGLTF.preload('/models/urinary_system.glb');
 
 export default DigestiveModel;

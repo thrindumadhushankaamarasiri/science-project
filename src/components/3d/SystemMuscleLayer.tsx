@@ -18,6 +18,7 @@ interface HalfEntry {
 const MODEL_PATHS: Record<BodySystemId, string> = {
   digestive: '/models/digestive_muscles.glb',
   respiratory: '/models/respiratory_muscles.glb',
+  urinary: '/models/urinary_muscles.glb',
 };
 
 // Ignore pointer hits on outer muscular body so internal organs and '+' pins stay 100% clickable
