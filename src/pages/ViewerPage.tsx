@@ -228,7 +228,7 @@ export const ViewerPage: React.FC = () => {
                 <div className="px-1 text-[10px] font-bold uppercase tracking-wider text-slate-400">
                   Select Body System
                 </div>
-                {(['digestive', 'respiratory'] as BodySystemId[]).map((sysId) => {
+                {(['digestive', 'respiratory', 'urinary'] as BodySystemId[]).map((sysId) => {
                   const active = activeSystem === sysId;
                   return (
                     <button

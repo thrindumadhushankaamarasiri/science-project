@@ -78,7 +78,7 @@ export const QuizPage: React.FC = () => {
       <div className="relative h-[55vh] flex-1 lg:h-full">
         {/* Top-Left Quiz System Selector */}
         <div className="absolute left-4 top-4 z-20 flex flex-wrap gap-2">
-          {(['digestive', 'respiratory'] as BodySystemId[]).map((sysId) => {
+          {(['digestive', 'respiratory', 'urinary'] as BodySystemId[]).map((sysId) => {
             const active = activeSystem === sysId;
             return (
               <button

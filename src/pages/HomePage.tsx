@@ -11,7 +11,6 @@ import {
   Heart,
   Search,
   Sparkles,
-  Stethoscope,
   Wind,
 } from 'lucide-react';
 import {
@@ -35,6 +34,12 @@ import {
   VILLUS_SUBTITLE,
 } from '../data/villusData';
 import { useAppStore, type BodySystemId } from '../store/useAppStore';
+import { QUIZ_QUESTIONS } from '../data/quizData';
+
+const TOTAL_CLICKABLE_ORGANS = Object.values(ALL_ORGANS_BY_SYSTEM).reduce(
+  (sum, list) => sum + list.length,
+  0
+);
 
 interface UpcomingCard {
   id: string;
@@ -58,17 +63,6 @@ const UPCOMING_MODULES: UpcomingCard[] = [
     icon: Heart,
     tint: 'bg-rose-50',
     iconColor: 'text-rose-500',
-  },
-  {
-    id: 'excretory',
-    branch: 'biology',
-    title: 'Human Excretory System (Kidney)',
-    grade: 'Grade 11 • Unit 6',
-    description:
-      'Inspect kidneys, ureters, urinary bladder, and nephron ultrafiltration in interactive 3D.',
-    icon: Stethoscope,
-    tint: 'bg-teal-50',
-    iconColor: 'text-teal-600',
   },
   {
     id: 'nervous',
@@ -117,7 +111,7 @@ export const HomePage: React.FC = () => {
   const normalizedQuery = searchQuery.trim().toLowerCase();
 
   const matchingLiveSystems = useMemo(() => {
-    const ids: BodySystemId[] = ['digestive', 'respiratory'];
+    const ids: BodySystemId[] = ['digestive', 'respiratory', 'urinary'];
     return ids.filter((id) => {
       if (!normalizedQuery) return true;
       const meta = SYSTEMS_META[id];
@@ -266,6 +260,13 @@ export const HomePage: React.FC = () => {
                 </button>
                 <button
                   type="button"
+                  onClick={() => openSystem('urinary', '/viewer')}
+                  className="inline-flex items-center gap-2 rounded-xl border border-amber-300 bg-white px-5 py-2.5 text-xs font-bold text-amber-800 transition hover:border-amber-500 hover:bg-amber-50"
+                >
+                  Explore Excretory System 3D
+                </button>
+                <button
+                  type="button"
                   onClick={() => openSystem('digestive', '/quiz')}
                   className="inline-flex items-center gap-2 rounded-xl border border-[#0066CC]/25 bg-white px-5 py-2.5 text-xs font-bold text-[#0066CC] transition hover:bg-[#0066CC] hover:text-white"
                 >
@@ -278,7 +279,7 @@ export const HomePage: React.FC = () => {
             {/* Clean Visual Stats Badge */}
             <div className="hidden shrink-0 grid-cols-2 gap-2.5 xl:grid">
               <div className="rounded-xl border border-slate-200/80 bg-white/90 px-4 py-3 text-center shadow-sm">
-                <div className="text-xl font-extrabold text-[#0066CC]">15</div>
+                <div className="text-xl font-extrabold text-[#0066CC]">{TOTAL_CLICKABLE_ORGANS}</div>
                 <div className="text-[11px] font-semibold text-slate-500">Clickable Organs</div>
               </div>
               <div className="rounded-xl border border-slate-200/80 bg-white/90 px-4 py-3 text-center shadow-sm">
@@ -286,7 +287,7 @@ export const HomePage: React.FC = () => {
                 <div className="text-[11px] font-semibold text-slate-500">EN • සිං • த</div>
               </div>
               <div className="rounded-xl border border-slate-200/80 bg-white/90 px-4 py-3 text-center shadow-sm">
-                <div className="text-xl font-extrabold text-amber-600">13</div>
+                <div className="text-xl font-extrabold text-amber-600">{QUIZ_QUESTIONS.length}</div>
                 <div className="text-[11px] font-semibold text-slate-500">3D Quiz Qs</div>
               </div>
               <div className="rounded-xl border border-slate-200/80 bg-white/90 px-4 py-3 text-center shadow-sm">

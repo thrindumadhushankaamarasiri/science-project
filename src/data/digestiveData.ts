@@ -1,4 +1,5 @@
 import type { BodySystemId, Language } from '../store/useAppStore';
+import { URINARY_ORGANS } from './urinaryData';
 
 export type LocalizedText = Record<Language, string>;
 
@@ -79,6 +80,23 @@ export const SYSTEMS_META: Record<BodySystemId, SystemMetadata> = {
       ta: 'கலச்சுவாசத்திற்குத் தேவையான ஒட்சிசனை இரத்தத்திற்கு வழங்கி காபனீரொட்சைட்டை வெளியேற்றும் தொகுதி.',
     },
     accent: 'from-cyan-500 to-sky-500',
+  },
+  urinary: {
+    id: 'urinary',
+    modelPath: '/models/urinary_system.glb',
+    diagramPath: '/diagrams/urinary-diagram.svg',
+    gradeTag: 'Grade 11 • Unit 6 (Excretion • Figure 6.12)',
+    name: {
+      en: 'Human Excretory (Urinary) System',
+      si: 'මිනිස් බහිස්ස්‍රාවී (මූත්‍රවාහිනී) පද්ධතිය',
+      ta: 'மனித கழிவகற்றல் (சிறுநீர்த்) தொகுதி',
+    },
+    description: {
+      en: 'Kidneys filter urea, excess water and salts from the blood; ureters, bladder and urethra carry the urine out of the body.',
+      si: 'වෘක්ක මගින් රුධිරයෙන් යූරියා, අතිරික්ත ජලය සහ ලවණ පෙරා ඉවත් කරන අතර මූත්‍රවාහිනී, මූත්‍රාශය සහ මූත්‍ර මාර්ගය මගින් මූත්‍ර ශරීරයෙන් පිටතට ගෙන යයි.',
+      ta: 'சிறுநீரகங்கள் குருதியிலிருந்து யூரியா, மிகை நீர், உப்புகளை வடிகட்டுகின்றன; சிறுநீர்க் குழாய்கள், சிறுநீர்ப்பை, சிறுநீர்த்தாரை ஆகியவை சிறுநீரை உடலுக்கு வெளியே கொண்டு செல்கின்றன.',
+    },
+    accent: 'from-rose-600 to-amber-500',
   },
 };
 
@@ -926,6 +944,7 @@ export const RESPIRATORY_ORGANS: OrganInfo[] = [
 export const ALL_ORGANS_BY_SYSTEM: Record<BodySystemId, OrganInfo[]> = {
   digestive: DIGESTIVE_ORGANS,
   respiratory: RESPIRATORY_ORGANS,
+  urinary: URINARY_ORGANS,
 };
 
 export function getOrganById(system: BodySystemId, organId: string | null): OrganInfo | undefined {
