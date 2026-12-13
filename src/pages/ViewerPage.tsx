@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import {
   Activity,
   CheckCircle2,
+  Droplets,
   Eye,
   FileImage,
   FlaskConical,
@@ -24,6 +25,7 @@ import {
 } from 'lucide-react';
 import { ALVEOLI_LESSON_TITLE } from '../data/alveoliData';
 import { BELL_JAR_SECTION_TITLE } from '../data/bellJarData';
+import { KIDNEY_LESSON_TITLE } from '../data/kidneyData';
 import { PERISTALSIS_SECTION_TITLE } from '../data/peristalsisData';
 import { VILLUS_SECTION_TITLE } from '../data/villusData';
 import DigestiveModel from '../components/3d/DigestiveModel';
@@ -314,6 +316,17 @@ export const ViewerPage: React.FC = () => {
                 >
                   <Wind className="h-3.5 w-3.5 shrink-0 text-indigo-600" />
                   <span className="truncate">{ALVEOLI_LESSON_TITLE[language]}</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setOpenMenu(null);
+                    navigate('/kidney');
+                  }}
+                  className="flex w-full items-center gap-2 rounded-xl border border-rose-200 bg-rose-50/60 px-3 py-2 text-left text-xs font-bold text-rose-900 transition hover:border-rose-400 hover:bg-rose-100/70"
+                >
+                  <Droplets className="h-3.5 w-3.5 shrink-0 text-rose-600" />
+                  <span className="truncate">{KIDNEY_LESSON_TITLE[language]}</span>
                 </button>
               </div>
 

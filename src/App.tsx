@@ -4,6 +4,7 @@ import NavBar from './components/layout/NavBar';
 import AlveoliPage from './pages/AlveoliPage';
 import BellJarPage from './pages/BellJarPage';
 import HomePage from './pages/HomePage';
+import KidneyLessonPage from './pages/KidneyLessonPage';
 import PeristalsisPage from './pages/PeristalsisPage';
 import QuizPage from './pages/QuizPage';
 import SwallowingPage from './pages/SwallowingPage';
@@ -33,6 +34,7 @@ export const App: React.FC = () => {
             <Route path="/villus" element={<VillusPage />} />
             <Route path="/bell-jar" element={<BellJarPage />} />
             <Route path="/alveoli" element={<AlveoliPage />} />
+            <Route path="/kidney" element={<KidneyLessonPage />} />
             <Route path="/quiz" element={<QuizPage />} />
             <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>

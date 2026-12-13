@@ -7,6 +7,7 @@ import {
   Box,
   Brain,
   BrainCircuit,
+  Droplets,
   FlaskConical,
   Heart,
   Search,
@@ -25,6 +26,10 @@ import {
   ALL_ORGANS_BY_SYSTEM,
   SYSTEMS_META,
 } from '../data/digestiveData';
+import {
+  KIDNEY_LESSON_SUBTITLE,
+  KIDNEY_LESSON_TITLE,
+} from '../data/kidneyData';
 import {
   PERISTALSIS_SECTION_TITLE,
   PERISTALSIS_SUBTITLE,
@@ -181,6 +186,18 @@ export const HomePage: React.FC = () => {
     );
   }, [normalizedQuery]);
 
+  const showKidneyLab = useMemo(() => {
+    if (!normalizedQuery) return true;
+    const haystack =
+      'kidney longitudinal section nephron nephrons cortex medulla pyramid pyramids pelvis capsule bowman glomerulus glomerular filtration afferent efferent proximal distal loop of henle descending ascending collecting duct ureter 6.13 6.14 6.15 වෘක්කයක දික්කඩ වෘක්කාණු ප්‍රාවරය බාහිකය මජ්ජාව පිරමිඩ ශ්‍රෝණිය ගුච්ඡිකාව බෝමන් අභිවාහී අපවාහී සංවලිත සංග්‍රාහක சிறுநீரகம் நெப்ரோன்';
+    return (
+      haystack.includes(normalizedQuery) ||
+      ['kidney', 'nephron', 'cortex', 'medulla', 'pyramid', 'pelvis', 'capsule', 'bowman', 'glomerulus', 'afferent', 'efferent', 'proximal', 'distal', 'henle', 'collecting', '6.13', '6.14', '6.15', 'excretory'].some(
+        (kw) => kw.includes(normalizedQuery) || normalizedQuery.includes(kw)
+      )
+    );
+  }, [normalizedQuery]);
+
   const matchingUpcoming = useMemo(() => {
     return UPCOMING_MODULES.filter((mod) => {
       if (!normalizedQuery) return true;
@@ -299,7 +316,7 @@ export const HomePage: React.FC = () => {
         </section>
 
         {/* Featured Interactive 3D Systems Grid (BioDigital Explore Cards) */}
-        {(matchingLiveSystems.length > 0 || showSwallowingLab || showPeristalsisLab || showVillusLab || showBellJarLab || showAlveoliLab) && (
+        {(matchingLiveSystems.length > 0 || showSwallowingLab || showPeristalsisLab || showVillusLab || showBellJarLab || showAlveoliLab || showKidneyLab) && (
           <section>
             <div className="mb-4 flex items-center justify-between">
               <div>
@@ -316,7 +333,8 @@ export const HomePage: React.FC = () => {
                   (showPeristalsisLab ? 1 : 0) +
                   (showVillusLab ? 1 : 0) +
                   (showBellJarLab ? 1 : 0) +
-                  (showAlveoliLab ? 1 : 0)}{' '}
+                  (showAlveoliLab ? 1 : 0) +
+                  (showKidneyLab ? 1 : 0)}{' '}
                 Live 3D Labs
               </span>
             </div>
@@ -622,6 +640,50 @@ export const HomePage: React.FC = () => {
                   </div>
                 </Link>
               )}
+
+              {/* Unified 2-Section Lesson: Kidney Longitudinal Section & Nephrons (Fig. 6.13 & 6.14) */}
+              {showKidneyLab && (
+                <Link
+                  to="/kidney"
+                  className="group flex flex-col overflow-hidden rounded-2xl border border-rose-200 bg-white shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-[#0066CC]/50 hover:shadow-lg"
+                >
+                  <div className="relative flex h-56 items-center justify-center overflow-hidden border-b border-slate-100 bg-gradient-to-b from-[#FFF1F2] to-[#F8FAFC] p-4">
+                    <img
+                      src="/diagrams/kidney-section-diagram.svg"
+                      alt={KIDNEY_LESSON_TITLE.en}
+                      className="h-full w-full object-contain transition-transform duration-300 group-hover:scale-105"
+                    />
+                    <span className="absolute left-3.5 top-3.5 inline-flex items-center gap-1 rounded-full bg-rose-600 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wide text-white shadow-sm">
+                      <Droplets className="h-3 w-3" /> Fig 6.13–6.15 • 3-in-1
+                    </span>
+                    <div className="pointer-events-none absolute inset-0 flex items-center justify-center bg-[#0A2540]/0 opacity-0 transition-all duration-200 group-hover:bg-[#0A2540]/15 group-hover:opacity-100">
+                      <span className="inline-flex items-center gap-1.5 rounded-full bg-[#0066CC] px-4 py-2 text-xs font-bold text-white shadow-lg">
+                        Open Kidney &amp; Nephrons Lab <ArrowRight className="h-3.5 w-3.5" />
+                      </span>
+                    </div>
+                  </div>
+
+                  <div className="flex flex-1 flex-col justify-between p-5">
+                    <div>
+                      <div className="text-[11px] font-bold uppercase tracking-wider text-rose-700">
+                        Grade 11 • 3 Selectable 3D Sections
+                      </div>
+                      <h3 className="mt-1 text-lg font-extrabold leading-snug text-[#0A2540] group-hover:text-[#0066CC]">
+                        {KIDNEY_LESSON_TITLE[language]}
+                      </h3>
+                      <p className="mt-1.5 line-clamp-2 text-xs leading-relaxed text-slate-600">
+                        {KIDNEY_LESSON_SUBTITLE[language]}
+                      </p>
+                    </div>
+
+                    <div className="mt-5 flex items-center gap-2.5 border-t border-slate-100 pt-4">
+                      <span className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl bg-[#0066CC] px-4 py-2 text-xs font-bold text-white transition group-hover:bg-[#0052A3]">
+                        Launch Kidney 3D Lesson <ArrowRight className="h-3.5 w-3.5" />
+                      </span>
+                    </div>
+                  </div>
+                </Link>
+              )}
             </div>
           </section>
         )}
@@ -672,6 +734,7 @@ export const HomePage: React.FC = () => {
           !showVillusLab &&
           !showBellJarLab &&
           !showAlveoliLab &&
+          !showKidneyLab &&
           matchingUpcoming.length === 0 && (
             <div className="rounded-2xl border border-slate-200 bg-white p-10 text-center shadow-sm">
               <p className="text-sm font-bold text-[#0A2540]">

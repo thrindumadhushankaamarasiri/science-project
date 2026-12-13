@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 460" width="760" height="460">
+  <defs>
+    <linearGradient id="bgKid1" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f8fafc"/>
+      <stop offset="100%" stop-color="#eef5fc"/>
+    </linearGradient>
+    <linearGradient id="cortexGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f7b9ae"/>
+      <stop offset="100%" stop-color="#df8c7e"/>
+    </linearGradient>
+    <radialGradient id="pelvisGrad" cx="45%" cy="50%" r="65%">
+      <stop offset="0%" stop-color="#cbb8ae"/>
+      <stop offset="100%" stop-color="#efe3d9"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="760" height="460" rx="16" fill="url(#bgKid1)" stroke="#dbe3ee" stroke-width="1.5"/>
+
+  <text x="380" y="34" text-anchor="middle" font-family="Segoe UI, 'Nirmala UI', Arial, sans-serif" font-size="16" font-weight="800" fill="#0A2540">
+    Longitudinal Section of a Human Kidney (Figure 6.13)
+  </text>
+  <text x="380" y="53" text-anchor="middle" font-family="Segoe UI, 'Nirmala UI', Arial, sans-serif" font-size="11.5" font-weight="600" fill="#0066CC">
+    වෘක්කයක දික්කඩක් • Capsule → Cortex → Renal Pyramids → Renal Pelvis → Ureter
+  </text>
+
+  <!-- Kidney Bean Cutaway Centered Around x=315, y=242 -->
+  <g transform="translate(315, 240)">
+    <!-- Renal Capsule (outer fibrous rim) -->
+    <path d="M 38,-146 C -52,-154 -116,-88 -118,0 C -120,88 -54,154 38,146 C 84,142 98,94 64,54 C 46,32 46,-32 64,-54 C 98,-94 84,-142 38,-146 Z"
+          fill="#8c332a" stroke="#682019" stroke-width="2.5"/>
+
+    <!-- Renal Cortex (inner lighter ring + renal columns) -->
+    <path d="M 36,-137 C -45,-144 -107,-82 -109,0 C -111,82 -47,144 36,137 C 76,133 88,89 57,51 C 41,30 41,-30 57,-51 C 88,-89 76,-133 36,-137 Z"
+          fill="url(#cortexGrad)" stroke="#b8584d" stroke-width="1.5"/>
+
+    <!-- Renal Sinus / Pelvis Chamber -->
+    <path d="M 55,-34 C 30,-52 2,-48 -14,-18 C -22,0 -22,12 -14,26 C 2,52 34,54 58,36 L 78,42 L 78,125 L 98,125 L 98,34 C 96,12 96,-12 72,-28 Z"
+          fill="url(#pelvisGrad)" stroke="#9b857b" stroke-width="1.8"/>
+
+    <!-- Striated Fan-Shaped Renal Pyramids -->
+    <g fill="#b2413a" stroke="#7f241e" stroke-width="1.4">
+      <path d="M 30,-116 C 48,-110 56,-94 42,-78 L 16,-40 L -2,-54 Z"/>
+      <path d="M -26,-106 C -2,-118 18,-108 14,-82 L -2,-34 L -26,-48 Z"/>
+      <path d="M -76,-66 C -56,-92 -34,-94 -26,-70 L -16,-16 L -44,-22 Z"/>
+      <path d="M -92,-6 C -90,-36 -74,-48 -56,-34 L -20,-4 L -22,12 L -60,26 C -80,28 -93,14 -92,-6 Z"/>
+      <path d="M -72,64 C -84,42 -78,24 -56,28 L -16,18 L -16,38 L -38,74 C -52,82 -66,76 -72,64 Z"/>
+      <path d="M -22,106 C -46,102 -56,88 -42,68 L -12,32 L 8,44 L -2,92 C -6,104 -14,108 -22,106 Z"/>
+      <path d="M 32,112 C 12,118 -2,104 4,84 L 16,42 L 38,52 L 46,90 C 48,104 40,110 32,112 Z"/>
+    </g>
+
+    <!-- Calyx Cup Openings inside Pelvis -->
+    <g fill="#6d5a53" opacity="0.72">
+      <ellipse cx="10" cy="-34" rx="7" ry="6"/>
+      <ellipse cx="-8" cy="-10" rx="7" ry="6"/>
+      <ellipse cx="-10" cy="14" rx="7" ry="6"/>
+      <ellipse cx="10" cy="34" rx="7" ry="6"/>
+    </g>
+
+    <!-- Renal Vein (Blue, Upper Hilum) -->
+    <path d="M 122,-18 L 62,-18 L 28,-42 M 62,-18 L 24,-8 M 62,-18 L 36,12"
+          fill="none" stroke="#2563eb" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <!-- Renal Artery (Red, Middle Hilum) -->
+    <path d="M 122,14 L 58,14 L 24,-10 M 58,14 L 24,22 M 58,14 L 36,42"
+          fill="none" stroke="#dc2626" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <!-- Ureter descending -->
+    <path d="M 78,42 Q 86,86 86,154" fill="none" stroke="#e5d4c5" stroke-width="14" stroke-linecap="round"/>
+    <path d="M 78,42 Q 86,86 86,154" fill="none" stroke="#9b857b" stroke-width="2" stroke-linecap="round"/>
+  </g>
+
+  <!-- Leader Lines & Clean Bilingual Labels -->
+  <g stroke="#64748b" stroke-width="1.4" fill="none">
+    <polyline points="355,95 492,95"/>
+    <polyline points="236,126 168,126"/>
+    <polyline points="245,212 168,212"/>
+    <polyline points="435,222 505,205"/>
+    <polyline points="435,254 505,260"/>
+    <polyline points="348,266 505,314"/>
+    <polyline points="402,356 505,356"/>
+  </g>
+
+  <g font-family="Segoe UI, 'Nirmala UI', Arial, sans-serif" font-size="12" font-weight="700">
+    <g text-anchor="end">
+      <text x="160" y="124" fill="#df5b4c">Renal Cortex</text>
+      <text x="160" y="139" font-size="10.5" font-weight="600" fill="#64748b">වෘක්ක බාහිකය</text>
+
+      <text x="160" y="210" fill="#9a2c26">Renal Pyramids</text>
+      <text x="160" y="225" font-size="10.5" font-weight="600" fill="#64748b">වෘක්ක පිරමිඩ (මජ්ජාව)</text>
+    </g>
+
+    <g text-anchor="start">
+      <text x="500" y="95" fill="#7c2d12">Renal Capsule</text>
+      <text x="500" y="110" font-size="10.5" font-weight="600" fill="#64748b">ප්‍රාවරය</text>
+
+      <text x="513" y="203" fill="#1d4ed8">Renal Vein</text>
+      <text x="513" y="218" font-size="10.5" font-weight="600" fill="#64748b">වෘක්කීය ශිරාව</text>
+
+      <text x="513" y="258" fill="#b91c1c">Renal Artery</text>
+      <text x="513" y="273" font-size="10.5" font-weight="600" fill="#64748b">වෘක්කීය ධමනිය</text>
+
+      <text x="513" y="312" fill="#475569">Renal Pelvis</text>
+      <text x="513" y="327" font-size="10.5" font-weight="600" fill="#64748b">ශ්‍රෝණිය</text>
+
+      <text x="513" y="354" fill="#92400e">Ureter</text>
+      <text x="513" y="369" font-size="10.5" font-weight="600" fill="#64748b">මූත්‍ර වාහිනිය</text>
+    </g>
+  </g>
+
+  <g transform="translate(80, 416)">
+    <rect width="600" height="28" rx="14" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+    <text x="300" y="18" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.8" font-weight="700" fill="#334155">
+      Section 1 of 2 • Urine formed in Pyramids drips into the Renal Pelvis and exits via the Ureter
+    </text>
+  </g>
+</svg>
