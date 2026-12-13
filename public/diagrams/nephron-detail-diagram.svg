@@ -1,0 +1,134 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 480" width="780" height="480">
+  <defs>
+    <linearGradient id="bgKid3" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f8fafc"/>
+      <stop offset="100%" stop-color="#eef5fc"/>
+    </linearGradient>
+    <radialGradient id="bowmanCup" cx="45%" cy="45%" r="60%">
+      <stop offset="0%" stop-color="#e0f2fe"/>
+      <stop offset="100%" stop-color="#93c5fd"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="780" height="480" rx="16" fill="url(#bgKid3)" stroke="#dbe3ee" stroke-width="1.5"/>
+
+  <text x="390" y="32" text-anchor="middle" font-family="Segoe UI, 'Nirmala UI', Arial, sans-serif" font-size="16" font-weight="800" fill="#0A2540">
+    Structure of a Nephron &amp; Glomerular Filtration (Figure 6.15)
+  </text>
+  <text x="390" y="50" text-anchor="middle" font-family="Segoe UI, 'Nirmala UI', Arial, sans-serif" font-size="11.5" font-weight="600" fill="#0066CC">
+    ගුච්ඡිකා පෙරණය ප්‍රාවරයට එක්වීම • Ultrafiltration → Selective Reabsorption → Secretion → Collecting Duct
+  </text>
+
+  <!-- Centered Nephron Diagram -->
+  <g transform="translate(385, 225)">
+    <!-- Collecting Duct on Right -->
+    <path d="M 150,-138 L 150,162 Q 142,188 134,196 L 184,196 Q 176,188 168,162 L 168,-138 Z"
+          fill="#f4beae" stroke="#b96d5c" stroke-width="2"/>
+    <path d="M 168,-102 L 188,-112 M 168,-26 L 188,-36 M 168,48 L 188,38 M 168,112 L 188,102"
+          fill="none" stroke="#f4beae" stroke-width="10" stroke-linecap="round"/>
+
+    <!-- Nephron Tubule: PCT -> Descending -> Loop of Henle -> Ascending -> DCT -->
+    <path d="M -52,-54 L -52,-32 C -52,-16 -24,-22 -30,0 C -36,16 -12,12 -8,28 L -8,142 C -8,176 58,176 58,142 L 58,-30 C 58,-52 24,-64 10,-86 C -4,-106 30,-118 68,-108 C 98,-100 108,-68 150,-56"
+          fill="none" stroke="#f5c6b5" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M -52,-54 L -52,-32 C -52,-16 -24,-22 -30,0 C -36,16 -12,12 -8,28 L -8,142 C -8,176 58,176 58,142 L 58,-30 C 58,-52 24,-64 10,-86 C -4,-106 30,-118 68,-108 C 98,-100 108,-68 150,-56"
+          fill="none" stroke="#c87764" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <!-- Bowman's Capsule -->
+    <circle cx="-52" cy="-86" r="34" fill="url(#bowmanCup)" stroke="#475569" stroke-width="2"/>
+    <circle cx="-52" cy="-86" r="24" fill="#dbeafe" stroke="#64748b" stroke-width="1.2"/>
+
+    <!-- Renal Artery Trunk & Wider Afferent Arteriole -->
+    <path d="M -184,0 L -116,0" fill="none" stroke="#dc2626" stroke-width="18" stroke-linecap="round"/>
+    <path d="M -116,0 L -116,-92 Q -116,-126 -80,-122 Q -62,-120 -56,-98"
+          fill="none" stroke="#ef4444" stroke-width="10" stroke-linecap="round"/>
+
+    <!-- Coiled Glomerulus Knot -->
+    <path d="M -56,-98 C -72,-82 -62,-68 -44,-74 C -32,-80 -42,-98 -56,-92 C -68,-84 -52,-68 -40,-84 L -40,-102"
+          fill="none" stroke="#b91c1c" stroke-width="6.5" stroke-linecap="round"/>
+
+    <!-- Narrower Efferent Arteriole -> Capillary Network -> Renal Vein -->
+    <path d="M -40,-102 Q -34,-126 -10,-122 Q 24,-114 38,-68"
+          fill="none" stroke="#ef4444" stroke-width="5.2" stroke-linecap="round"/>
+
+    <!-- Capillary Mesh & Vasa Recta -->
+    <g fill="none" stroke="#9b4f85" stroke-width="3.2" stroke-linecap="round">
+      <path d="M 38,-68 Q 10,-82 -22,-32 Q -36,6 -22,148 Q 24,186 72,146 Q 74,40 70,-48 Q 52,-82 38,-68"/>
+      <path d="M -22,26 Q 24,14 72,26 M -22,72 Q 24,60 72,72 M -22,118 Q 24,106 72,118"/>
+      <path d="M -22,42 L -62,56 L -116,66"/>
+      <path d="M -22,102 L -66,76 L -116,66"/>
+    </g>
+
+    <!-- Renal Vein Trunk -->
+    <path d="M -184,66 L -116,66" fill="none" stroke="#9b6390" stroke-width="18" stroke-linecap="round"/>
+  </g>
+
+  <!-- Leader Lines & Clean Bilingual Labels -->
+  <g stroke="#64748b" stroke-width="1.35" fill="none">
+    <polyline points="282,112 204,112"/>
+    <polyline points="326,142 204,142"/>
+    <polyline points="308,166 204,174"/>
+    <polyline points="354,210 204,206"/>
+    <polyline points="200,225 145,225"/>
+    <polyline points="200,291 145,291"/>
+
+    <polyline points="366,104 420,86"/>
+    <polyline points="462,126 530,94"/>
+    <polyline points="548,215 612,215"/>
+    <polyline points="418,240 245,248"/>
+    <polyline points="376,320 280,342"/>
+    <polyline points="444,320 558,342"/>
+    <polyline points="406,396 558,396"/>
+  </g>
+
+  <g font-family="Segoe UI, 'Nirmala UI', Arial, sans-serif" font-size="11.5" font-weight="700">
+    <g text-anchor="end">
+      <text x="196" y="110" fill="#dc2626">Afferent Arteriole (Wider)</text>
+      <text x="196" y="123" font-size="10" font-weight="600" fill="#64748b">අභිවාහී ධමනිකාව</text>
+
+      <text x="196" y="140" fill="#b91c1c">Glomerulus</text>
+      <text x="196" y="153" font-size="10" font-weight="600" fill="#64748b">ගුච්ඡිකාව</text>
+
+      <text x="196" y="172" fill="#2563eb">Bowman’s Capsule</text>
+      <text x="196" y="185" font-size="10" font-weight="600" fill="#64748b">බෝමන් ප්‍රාවරය</text>
+
+      <text x="196" y="204" fill="#c2594a">Proximal Convoluted Tubule</text>
+      <text x="196" y="217" font-size="10" font-weight="600" fill="#64748b">අවිදුර සංවලිත නාලිකාව</text>
+
+      <text x="138" y="223" fill="#dc2626">Renal Artery</text>
+      <text x="138" y="236" font-size="10" font-weight="600" fill="#64748b">වෘක්කීය ධමනිය</text>
+
+      <text x="238" y="248" fill="#7c2d73">Capillary Network</text>
+      <text x="238" y="261" font-size="10" font-weight="600" fill="#64748b">කේශනාලිකා ජාලය</text>
+
+      <text x="138" y="290" fill="#7c3a6e">Renal Vein</text>
+      <text x="138" y="303" font-size="10" font-weight="600" fill="#64748b">වෘක්කීය ශිරාව</text>
+
+      <text x="272" y="340" fill="#9a3412">Descending Limb</text>
+      <text x="272" y="353" font-size="10" font-weight="600" fill="#64748b">අවරෝහණ බාහුව</text>
+    </g>
+
+    <g text-anchor="start">
+      <text x="426" y="84" fill="#ef4444">Efferent Arteriole (Narrower)</text>
+      <text x="426" y="97" font-size="10" font-weight="600" fill="#64748b">අපවාහී ධමනිකාව</text>
+
+      <text x="536" y="92" fill="#c2594a">Distal Convoluted Tubule</text>
+      <text x="536" y="105" font-size="10" font-weight="600" fill="#64748b">විදුර සංවලිත නාලිකාව</text>
+
+      <text x="618" y="213" fill="#b45309">Collecting Duct</text>
+      <text x="618" y="226" font-size="10" font-weight="600" fill="#64748b">සංග්‍රාහක නාලිකාව</text>
+
+      <text x="564" y="340" fill="#9a3412">Ascending Limb</text>
+      <text x="564" y="353" font-size="10" font-weight="600" fill="#64748b">ආරෝහණ බාහුව</text>
+
+      <text x="564" y="394" fill="#92400e">Loop of Henle</text>
+      <text x="564" y="407" font-size="10" font-weight="600" fill="#64748b">හෙන්ලේ පුඩුව</text>
+    </g>
+  </g>
+
+  <g transform="translate(80, 438)">
+    <rect width="620" height="28" rx="14" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+    <text x="310" y="18" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.8" font-weight="700" fill="#334155">
+      Section 3 of 3 • Wider Afferent vs Narrower Efferent builds pressure for Ultrafiltration in Glomerulus!
+    </text>
+  </g>
+</svg>

@@ -19,6 +19,7 @@ import {
 import { ALVEOLI_LESSON_TITLE } from '../../data/alveoliData';
 import { BELL_JAR_SECTION_TITLE } from '../../data/bellJarData';
 import { SYSTEMS_META, UI_TEXT, type LocalizedText } from '../../data/digestiveData';
+import { KIDNEY_LESSON_TITLE } from '../../data/kidneyData';
 import { PERISTALSIS_SECTION_TITLE } from '../../data/peristalsisData';
 import { VILLUS_SECTION_TITLE } from '../../data/villusData';
 import { useAppStore, type BodySystemId, type Language } from '../../store/useAppStore';
@@ -171,7 +172,7 @@ export const CURRICULUM_UNITS: CurriculumUnit[] = [
     },
     gradeHint: {
       en: 'Grade 11 • Unit 6',
-      si: '11 ශ්‍රේණිය • 6 ඒකවය',
+      si: '11 ශ්‍රේණිය • 6 ඒකකය',
       ta: 'தரம் 11 • அலகு 6',
     },
     accentDot: 'bg-amber-500',
@@ -186,6 +187,15 @@ export const CURRICULUM_UNITS: CurriculumUnit[] = [
         icon: Droplets,
         iconBg: 'bg-amber-50 text-amber-600',
       },
+      {
+        id: 'kidney-nephrons',
+        route: '/kidney',
+        title: KIDNEY_LESSON_TITLE,
+        tag: { en: '3-in-1 3D • 6.13–6.15', si: 'කොටස් 3ක් • 6.13–6.15', ta: '3-in-1 3D • 6.13–6.15' },
+        tagClass: 'bg-rose-50 text-rose-700',
+        icon: Microscope,
+        iconBg: 'bg-rose-50 text-rose-600',
+      },
     ],
   },
 ];
@@ -195,6 +205,7 @@ export function detectActiveUnit(
   activeSystem: BodySystemId
 ): CurriculumUnitId {
   if (pathname === '/bell-jar' || pathname === '/alveoli') return 'respiratory';
+  if (pathname === '/kidney') return 'excretory';
   if (pathname === '/viewer' && activeSystem === 'respiratory') return 'respiratory';
   if (pathname === '/viewer' && activeSystem === 'urinary') return 'excretory';
   return 'digestive';
@@ -383,7 +394,13 @@ export const LessonSidebar: React.FC<LessonSidebarProps> = ({ isOpen, onClose })
                         </div>
                         <div className="text-[10px] font-semibold text-slate-400">
                           {unit.gradeHint[language]} • {unit.items.length}{' '}
-                          {language === 'si' ? 'පාඩම්' : language === 'ta' ? 'பாடங்கள்' : 'lessons'}
+                          {language === 'si'
+                            ? 'පාඩම්'
+                            : language === 'ta'
+                              ? 'பாடங்கள்'
+                              : unit.items.length === 1
+                                ? 'lesson'
+                                : 'lessons'}
                         </div>
                       </div>
                     </div>
